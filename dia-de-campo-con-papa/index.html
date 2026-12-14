@@ -65,7 +65,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 <div class="cloth"></div>
 <main>
   <header>
-    <h1>UN DÍA DE CAMPO<span>con papá</span></h1>
+    <h1>UN DÍA DE CAMPO</h1>
     <button id="mute" type="button">Sonido: sí</button>
   </header>
   <div class="cab">
@@ -432,7 +432,7 @@ function draw(){
   if(st==='banner'){const s=SEGS[seg];R('rgba(29,13,7,.78)',0,112,W,62);R('#ffd23f',0,112,W,2);R('#ffd23f',0,172,W,2);
     txt((seg+1)+'. '+s.name,90,132,'#ffd23f',16);txt(s.tip,90,154,'#fff4dc',11)}
   if(st==='night'){txt('¡QUÉ DÍA TAN BUENO!',90,60,'#ffd23f',15)}
-  if(st==='end'&&overReason==='siesta'){R('rgba(29,13,7,.6)',0,120,W,40);txt('¡A echar la siesta!',90,140,'#ffd23f',14)}
+  if(st==='end'&&overReason==='siesta'){R('rgba(29,13,7,.6)',0,120,W,40);txt('¡A DORMIR YA, COÑO!',90,140,'#ffd23f',14)}
   if(st!=='menu')hud();
   x.restore();
 }
@@ -445,8 +445,8 @@ let shareText='';
 function gameOver(){
   st='over';const rec=score>best;if(rec){best=score;store.set('diaCampoPapa.best',best)}
   const rank=RANKS.filter(r=>score>=r[0]).pop()[1];
-  $('ot').textContent=overReason==='noche'?'¡QUÉ DÍA TAN BUENO!':'¡A ECHAR LA SIESTA!';
-  $('od').textContent=overReason==='noche'?'De vuelta a la mesa al anochecer, todos juntos.':'Se te acabó el buen humor... pero mañana hay otro día de campo.';
+  $('ot').textContent=overReason==='noche'?'¡QUÉ DÍA TAN BUENO!':'¡A DORMIR YA, COÑO!';
+  $('od').textContent=overReason==='noche'?'De vuelta a la mesa al anochecer, todos juntos.':'¿Quién ha perdido? ¿Quién paga hoy los vinitos?';
   $('fs').textContent=score;$('rk').textContent=rank;
   $('stats').textContent='Corderos: '+stats.lambs+' · Vueltas al punto: '+stats.perfect+'/'+stats.served+' · Vinos: '+stats.poured+' · Risas: '+stats.jokes+' · Peces: '+stats.fish;
   $('nr').textContent=rec&&score>0?'¡NUEVO RÉCORD!':'Tu récord: '+best;
