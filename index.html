@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minijuegos de Óscar</title>
+<meta name="description" content="Un minijuego nuevo cada semana: arcades de los 80 y juegos sencillos para jugar en el móvil. Por Óscar R. Onrubia.">
+<meta property="og:title" content="Minijuegos de Óscar">
+<meta property="og:description" content="Un minijuego nuevo cada semana. Arcades de los 80 para el móvil.">
+<meta property="og:image" content="https://oscaronrubia.github.io/juegos/churrero-turbo/og.png">
+<meta property="og:url" content="https://oscaronrubia.github.io/juegos/">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b51d24;--deep:#5e0d12;--cream:#fff4dc;--yel:#ffd23f;--wood:#3b1c0e;--ink:#1d0d07}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--cream);font:18px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+.awning{height:30px;background:repeating-linear-gradient(90deg,var(--cream) 0 28px,var(--red) 28px 56px);box-shadow:0 6px 0 var(--deep)}
+main{max-width:760px;margin:0 auto;padding:36px 16px 40px}
+h1{margin:0;font:30px/1.2 "Press Start 2P",monospace;color:var(--yel);text-shadow:4px 4px 0 var(--deep)}
+.lead{font-size:21px;margin:18px 0 6px;max-width:40ch}
+.by a,.foot a{color:var(--yel);font-weight:700}
+h2{font:14px/1.4 "Press Start 2P",monospace;color:var(--cream);margin:40px 0 14px}
+.games{display:grid;gap:16px}
+.card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;background:var(--wood);border:4px solid var(--ink);box-shadow:0 8px 0 var(--deep);padding:14px;color:var(--cream);text-decoration:none}
+.card img{width:100%;aspect-ratio:1200/630;object-fit:cover;image-rendering:pixelated;border:3px solid var(--ink)}
+.card h3{margin:0 0 6px;font:16px/1.3 "Press Start 2P",monospace;color:var(--yel)}
+.card p{margin:0 0 10px}
+.tag{font-size:15px;color:#e9c79a}
+.play{display:inline-block;background:var(--yel);color:var(--ink);font:12px/1 "Press Start 2P",monospace;padding:12px 16px;box-shadow:0 4px 0 #a8801a}
+.soon{border-style:dashed;background:transparent;box-shadow:none;grid-template-columns:1fr;text-align:center}
+.foot{margin-top:40px;font-size:16px}
+@media(max-width:520px){h1{font-size:22px}.card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="awning"></div>
+<main>
+  <h1>MINIJUEGOS DE ÓSCAR</h1>
+  <p class="lead">Un minijuego nuevo cada semana. Arcades de los 80, juegos de palabras y piques sanos. Se juegan en el móvil en un par de minutos, sin instalar nada.</p>
+  <p class="by">Por <a href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a></p>
+  <h2>TEMPORADA 1</h2>
+  <div class="games">
+    <a class="card" href="churrero-turbo/">
+      <img src="churrero-turbo/og.png" alt="Churrero Turbo">
+      <div>
+        <h3>CHURRERO TURBO</h3>
+        <p>Saca los churros del aceite cuando estén dorados, antes de que se quemen. Cada vez va más rápido.</p>
+        <p class="tag">Semana 1 · Arcade</p>
+        <span class="play">JUGAR</span>
+      </div>
+    </a>
+    <div class="card soon"><p class="tag">Semana 2 · Muy pronto</p></div>
+  </div>
+  <p class="foot">Los récords se guardan en tu dispositivo. Nada de registros ni datos personales.</p>
+</main>
+</body>
+</html>

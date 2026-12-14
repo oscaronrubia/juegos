@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Churrero Turbo</title>
+<meta name="claude:search" content="Churrero Turbo es un minijuego arcade de estética pixel de los 80. Caen churros a una sartén de aceite y el jugador los saca tocando su carril cuando están dorados, antes de que se quemen, mientras la velocidad sube. Se juega en el móvil o con ratón y teclas 1 a 4, guarda el récord y permite compartir la puntuación para retar a amigos. Creado por Óscar R. Onrubia.">
+<meta name="description" content="Saca los churros del aceite cuando estén dorados, antes de que se quemen. Arcade de los 80 para el móvil. Un juego de Óscar R. Onrubia.">
+<meta property="og:title" content="Churrero Turbo">
+<meta property="og:description" content="Sácalos dorados antes de que se quemen. ¿Me superas?">
+<meta property="og:image" content="https://oscaronrubia.github.io/juegos/churrero-turbo/og.png">
+<meta property="og:url" content="https://oscaronrubia.github.io/juegos/churrero-turbo/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#b51d24;--deep:#5e0d12;--cream:#fff4dc;--yel:#ffd23f;--wood:#3b1c0e;--ink:#1d0d07}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--red);color:var(--cream);font:17px/1.45 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.awning{height:30px;background:repeating-linear-gradient(90deg,var(--cream) 0 28px,var(--red) 28px 56px);box-shadow:0 6px 0 var(--deep)}
+main{max-width:520px;margin:0 auto;padding:10px 12px 18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font:18px/1.05 "Press Start 2P",monospace;color:var(--yel);text-shadow:3px 3px 0 var(--deep)}
+h1 span{display:block;color:var(--cream);font-size:13px;margin-top:6px}
+button,.lk{font:12px/1 "Press Start 2P",monospace;border:0;border-radius:0;cursor:pointer;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:focus-visible,.lk:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#mute{background:var(--deep);color:var(--cream);font:700 15px/1 "Pixelify Sans",sans-serif}
+.cab{width:min(100%,calc((100svh - 150px)*.6 + 20px));background:var(--wood);padding:10px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--deep)}
+.hud{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;font:11px/1 "Press Start 2P",monospace;color:#f3d9b0;padding:2px 2px 8px}
+.hud b{display:block;color:var(--yel);font-size:16px;margin-top:5px;font-weight:400}
+.hud div:nth-child(2){text-align:center}.hud div:last-child{text-align:right}
+.lf{display:inline-block;width:16px;height:6px;margin-left:3px;background:#e8a33a;box-shadow:inset 0 -2px 0 #9a5420}
+.lf.off{background:#2b1a12;box-shadow:none}
+.scr{position:relative;aspect-ratio:180/300;width:100%;background:#000;border:3px solid #000}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
+.ov{position:absolute;inset:0;background:rgba(29,13,7,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;text-align:center;overflow:auto}
+.ov.hide{display:none}
+.ov h2{margin:0;font:700 26px/1.1 "Pixelify Sans",sans-serif;color:var(--yel)}
+.ov p{margin:0;max-width:34ch;font-size:19px;line-height:1.35}
+.go{background:var(--yel);color:var(--ink);font-size:14px;padding:0 22px;box-shadow:0 5px 0 #a8801a}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #a8801a}
+.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:15px}
+.legend i{display:inline-block;width:26px;height:10px;margin-right:6px;vertical-align:middle;outline:2px solid var(--cream);outline-offset:1px}
+.ov .small,.small{font-size:16px;color:#f3d9b0}
+.scr{container-type:inline-size}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx div{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 5.6cqw/1 "Pixelify Sans",sans-serif;text-shadow:2px 0 #1d0d07,-2px 0 #1d0d07,0 2px #1d0d07,0 -2px #1d0d07,2px 2px #1d0d07}
+.fx .bg{font-size:8.5cqw}
+.fx .sign{font:4.6cqw/1.35 "Press Start 2P",monospace;color:var(--yel);text-align:center;text-shadow:none;left:50%;top:32.4%}
+.fx .sign span{color:var(--cream)}
+.fx .ln{font:4cqw/1 "Press Start 2P",monospace;color:#e6dfd2;text-shadow:none;top:86.3%}
+.big{font:30px/1 "Press Start 2P",monospace;color:var(--cream)}
+#rk{color:var(--yel);font-weight:700;font-size:19px}
+#nr{font:700 18px/1.3 "Pixelify Sans",sans-serif;color:#7dff8a}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lk{background:var(--cream);color:var(--ink);font-size:10px}
+#share{background:#7dff8a;color:var(--ink);box-shadow:0 5px 0 #2f9a3b}
+#again{background:transparent;color:var(--cream);border:2px solid var(--cream)}
+#txt{width:100%;min-height:90px;font:15px/1.3 "Pixelify Sans",sans-serif;background:var(--cream);color:var(--ink);border:0;padding:8px}
+.by{color:var(--yel);font-weight:700;text-underline-offset:3px}
+.ov .cafe{border:2px dashed var(--yel);color:var(--yel);font-weight:700;font-size:17px;padding:6px 10px}
+.foot{margin:0;font-size:15px;text-align:center}
+@media (prefers-reduced-motion:reduce){.go:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="awning"></div>
+<main>
+  <header>
+    <h1>CHURRERO<span>TURBO</span></h1>
+    <button id="mute" type="button">Sonido: sí</button>
+  </header>
+  <div class="cab">
+    <div class="hud">
+      <div>PUNTOS<b id="sc">0</b></div>
+      <div>COMBO<b id="cb">x1</b></div>
+      <div>VIDAS<b id="lv"><span class="lf"></span><span class="lf"></span><span class="lf"></span></b></div>
+    </div>
+    <div class="scr">
+      <canvas id="cv" aria-label="Sartén con churros friéndose"></canvas>
+      <div class="fx" id="fx"><div class="sign">CHURROS<br><span>TURBO</span></div><div class="ln" style="left:25.6%">1</div><div class="ln" style="left:42.2%">2</div><div class="ln" style="left:57.8%">3</div><div class="ln" style="left:74.4%">4</div></div>
+      <div class="ov" id="menu">
+        <p class="small">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a></p>
+        <h2>¡QUE NO SE QUEMEN!</h2>
+        <p>Caen churros a la sartén. Sácalos cuando estén <b>dorados</b>. Si se queman, pierdes una vida. Y cada vez va más rápido.</p>
+        <div class="legend"><span><i style="background:#f6e4b0"></i>Crudo</span><span><i style="background:#eeb854"></i>Dorado</span><span><i style="background:#2e1c12"></i>Quemado</span></div>
+        <p class="small">Móvil: toca el carril del churro. Ordenador: clic o teclas 1 2 3 4.</p>
+        <button class="go" id="play" type="button">JUGAR</button>
+        <p class="small">Tu récord: <b id="bestM">0</b></p>
+      </div>
+      <div class="ov hide" id="pause">
+        <h2>PAUSA</h2>
+        <p>El aceite sigue caliente.</p>
+        <button class="go" id="resume" type="button">SEGUIR</button>
+      </div>
+      <div class="ov hide" id="over">
+        <h2 id="ot">¡SE TE QUEMARON!</h2>
+        <div class="big" id="fs">0</div>
+        <p id="rk"></p>
+        <p class="small" id="stats"></p>
+        <p id="nr"></p>
+        <button id="share" type="button">RETAR A MIS AMIGOS</button>
+        <div class="links">
+          <a class="lk" id="wa" target="_blank" rel="noopener">WHATSAPP</a>
+          <a class="lk" id="tw" target="_blank" rel="noopener">X</a>
+          <a class="lk" id="li" target="_blank" rel="noopener">LINKEDIN</a>
+        </div>
+        <p class="small" id="msg" aria-live="polite"></p>
+        <textarea id="txt" readonly hidden></textarea>
+        <button id="again" type="button">OTRA VEZ</button>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · <a class="by" href="../">Más juegos</a></p>
+</main>
+<script>
+{
+const GAME_URL='https://oscaronrubia.github.io/juegos/churrero-turbo/';
+const W=180,H=300,N=4,LW=38,LX=(W-N*LW)/2,PAN_T=196,OIL=204,PAN_B=246;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),x=cv.getContext('2d');
+cv.width=W;cv.height=H;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const laneX=i=>LX+LW*i+LW/2;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let best=+store.get('churreroTurbo.best')||0;
+let muted=store.get('churreroTurbo.mute')==='1';
+let st='menu',L,falls,parts,pops,flying,drop,score,lives,combo,perf,served,t,nextSp,nz=W/2,shake=0,plate=0,lvlShown=0,endT=0,clock=0,lastHud='';
+
+/* sonido */
+let ac=null;
+function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+function snd(f,d,ty='square',v=.05,to=0,delay=0){
+  if(muted||st==='menu'||!ac)return;
+  try{const t0=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+    o.type=ty;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(Math.max(30,to),t0+d);
+    g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);
+    o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}
+}
+function hiss(d,v=.04){
+  if(muted||st==='menu'||!ac)return;
+  try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);
+    for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+    f.type='highpass';f.frequency.value=2500;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}
+}
+
+/* color del churro segun coccion */
+const STOPS=[[0,[246,228,176]],[.5,[238,186,84]],[.7,[218,146,46]],[.86,[150,80,30]],[1,[46,28,18]]];
+function cc(p,k=1){
+  p=Math.min(1,Math.max(0,p));let i=0;
+  while(i<STOPS.length-2&&p>STOPS[i+1][0])i++;
+  const[a,ca]=STOPS[i],[b,cb]=STOPS[i+1],f=(p-a)/(b-a);
+  return'rgb('+ca.map((v,j)=>Math.min(255,Math.round((v+(cb[j]-v)*f)*k))).join(',')+')';
+}
+function churroH(cx,cy,len,th,p,sugar){
+  const x0=Math.round(cx-len/2),y0=Math.round(cy-th/2);
+  x.fillStyle='#3b1c0e';x.fillRect(x0,y0-1,len,th+2);x.fillRect(x0-1,y0,len+2,th);
+  x.fillStyle=cc(p);x.fillRect(x0+1,y0,len-2,th);x.fillRect(x0,y0+1,len,th-2);
+  x.fillStyle=cc(p,.75);for(let k=x0+2;k<x0+len-1;k+=3)x.fillRect(k,y0+1,1,th-2);
+  x.fillStyle=cc(p,1.15);x.fillRect(x0+2,y0+1,len-4,1);
+  x.fillStyle=cc(p,.58);x.fillRect(x0+1,y0+th-1,len-2,1);
+  if(sugar){x.fillStyle='#fffdf4';for(let k=x0+3;k<x0+len-2;k+=4)x.fillRect(k,y0+((k>>2)%2),1,1)}
+}
+function churroV(cx,y0,len,th,p){
+  const x0=Math.round(cx-th/2);y0=Math.round(y0);
+  x.fillStyle='#3b1c0e';x.fillRect(x0-1,y0,th+2,len);x.fillRect(x0,y0-1,th,len+2);
+  x.fillStyle=cc(p);x.fillRect(x0,y0+1,th,len-2);x.fillRect(x0+1,y0,th-2,len);
+  x.fillStyle=cc(p,.75);for(let k=y0+2;k<y0+len-1;k+=3)x.fillRect(x0+1,k,th-2,1);
+  x.fillStyle=cc(p,1.15);x.fillRect(x0+1,y0+2,1,len-4);
+}
+
+/* fondo fijo: azulejos y mostrador */
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+{
+  const b=bg.getContext('2d');
+  b.fillStyle='#f3e6c8';b.fillRect(0,0,W,262);
+  for(let yy=0;yy<262;yy+=15)for(let xx=0;xx<W;xx+=15){
+    b.fillStyle='#dccaa2';b.fillRect(xx,yy,15,1);b.fillRect(xx,yy,1,15);
+    b.fillStyle='#2d64a6';b.fillRect(xx+7,yy+5,1,5);b.fillRect(xx+5,yy+7,5,1);b.fillRect(xx+6,yy+6,3,3);
+    b.fillStyle='#e0623a';b.fillRect(xx+7,yy+7,1,1);
+    b.fillStyle='#2d64a6';b.fillRect(xx+1,yy+1,2,2);
+  }
+  b.fillStyle='#a0582a';b.fillRect(0,262,W,3);
+  b.fillStyle='#6b3417';b.fillRect(0,265,W,35);
+  b.fillStyle='#7d4220';for(let yy=270;yy<H;yy+=8)b.fillRect(0,yy,W,1);
+  b.fillStyle='#5a2a12';for(let yy=265,o=0;yy<H;yy+=8,o+=23)for(let xx=o%40;xx<W;xx+=40)b.fillRect(xx,yy,1,8);
+}
+
+function reset(){
+  if(pops)for(const q of pops)q.el.remove();
+  L=[null,null,null,null];falls=[];parts=[];pops=[];flying=[];drop=null;
+  score=0;lives=3;combo=0;perf=0;served=0;t=0;nextSp=.4;shake=0;plate=0;lvlShown=0;
+}
+const mult=()=>Math.min(5,1+Math.floor(combo/4));
+const cookTime=big=>Math.max(1.4,3.6-t*.035)*(big?1.35:1)*rnd(.9,1.12);
+const gap=()=>Math.max(.36,1-t*.012)*rnd(.8,1.2);
+
+function pop(px,py,txt,c,big){
+  const el=document.createElement('div');el.textContent=txt;el.style.color=c;if(big)el.className='bg';
+  el.style.left=Math.max(17,Math.min(83,px/W*100))+'%';$('fx').appendChild(el);
+  pops.push({x:px,y:py,el,life:big?1.6:1.1,max:big?1.6:1.1});
+}
+function burst(px,py,n,cols,sp,g,life){for(let k=0;k<n;k++)parts.push({x:px,y:py,vx:rnd(-sp,sp),vy:rnd(-sp*1.4,-sp*.2),g,life:rnd(life*.6,life),c:cols[k%cols.length],s:Math.random()<.5?1:2})}
+
+function pull(i){
+  if(i<0||i>=N)return;
+  const c=L[i];if(!c)return;
+  const p=c.p;let lab,pts,col,good=false;
+  if(p<.35){lab='¡CRUDO!';pts=0;combo=0;col='#f6e4b0';snd(220,.18,'square',.05,110)}
+  else if(p<.55){lab='PÁLIDO';pts=30;combo=0;col='#f6e4b0';snd(330,.08)}
+  else if(p>=.64&&p<=.76){lab='¡PERFECTO!';pts=150;combo++;perf++;good=true;col='#fff07a'}
+  else if(p<.85){lab='¡DORADO!';pts=100;combo++;good=true;col='#ffd23f'}
+  else{lab='TOSTADITO';pts=40;combo=0;col='#e8a070';snd(260,.1)}
+  const m=good?mult():1;pts*=m*(c.big?2:1);score+=pts;
+  if(good){served++;snd(660,.07);snd(lab==='¡PERFECTO!'?1320:990,.12,'square',.05,0,.06);
+    burst(laneX(i),OIL,lab==='¡PERFECTO!'?12:6,['#fff07a','#ffd23f','#ffffff'],50,60,.6)}
+  pop(laneX(i),OIL-14,lab,col);
+  if(pts)pop(laneX(i),OIL-4,'+'+pts+(m>1?' x'+m:''),'#ffffff');
+  L[i]=null;
+  flying.push({x:laneX(i),y:OIL,sx:laneX(i),sy:OIL,p,big:c.big,k:0,tx:132+Math.random()*24,ty:276});
+}
+
+function update(dt){
+  const demo=st==='menu';
+  t+=dt;clock+=dt;
+  if(st==='play'){
+    const lvl=Math.floor(t/15);
+    if(lvl>lvlShown){lvlShown=lvl;pop(W/2,120,'¡MÁS RÁPIDO!','#ff5a3c',true);snd(440,.1);snd(660,.1,'square',.05,0,.1);snd(880,.16,'square',.05,0,.2)}
+  }
+  /* aparicion de churros */
+  if(st==='play'||demo){
+    if(!drop&&t>=nextSp){
+      const free=[0,1,2,3].filter(i=>!L[i]&&!falls.some(f=>f.lane===i));
+      if(free.length){drop={lane:free[Math.floor(Math.random()*free.length)],big:Math.random()<.12}}
+      else nextSp=t+.15;
+    }
+    if(drop){
+      const tx=laneX(drop.lane),sp=(340+t*4)*dt;
+      nz+=Math.max(-sp,Math.min(sp,tx-nz));
+      if(Math.abs(tx-nz)<.5){nz=tx;falls.push({lane:drop.lane,big:drop.big,y:46,vy:30});snd(180,.12,'triangle',.06,90);drop=null;nextSp=t+(demo?1.1:gap())}
+    }
+  }
+  for(let k=falls.length-1;k>=0;k--){
+    const f=falls[k],len=f.big?24:20;f.vy+=520*dt;f.y+=f.vy*dt;
+    if(f.y+len>=218){
+      falls.splice(k,1);
+      L[f.lane]={p:0,ct:demo?3:cookTime(f.big),big:f.big,ph:rnd(0,6)};
+      burst(laneX(f.lane),OIL,10,['#f0be48','#ffe08a','#c98a14'],45,180,.5);hiss(.25,.05);
+    }
+  }
+  for(let i=0;i<N;i++){
+    const c=L[i];if(!c)continue;
+    c.p+=dt/c.ct;
+    if(demo&&c.p>=.7){pull(i);continue}
+    if(c.p>.8&&Math.random()<(c.p-.78)*dt*45)parts.push({x:laneX(i)+rnd(-10,10),y:OIL-3,vx:rnd(-4,4),vy:rnd(-22,-12),g:-4,life:rnd(.8,1.3),c:c.p>.92?'#3a3330':'#9a948e',s:2});
+    if(c.p>=1){
+      L[i]=null;
+      if(st==='play'){lives--;combo=0;shake=.35;snd(140,.45,'sawtooth',.07,50);hiss(.4,.06)
+        if(lives<=0){st='end';endT=clock+1.1}}
+      pop(laneX(i),OIL-14,'¡QUEMADO!','#ff5a3c');
+      burst(laneX(i),OIL-2,16,['#2a2420','#4a423c','#ff7a1a'],30,-10,1.2);
+    }
+  }
+  for(let k=parts.length-1;k>=0;k--){const q=parts[k];q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;if(q.life<=0)parts.splice(k,1)}
+  for(let k=pops.length-1;k>=0;k--){const q=pops[k];q.life-=dt;q.y-=14*dt;if(q.life<=0){q.el.remove();pops.splice(k,1)}}
+  for(let k=flying.length-1;k>=0;k--){
+    const f=flying[k];f.k+=dt*2.6;
+    const e=Math.min(1,f.k);f.x=f.sx+(f.tx-f.sx)*e;f.y=f.sy+(f.ty-f.sy)*e-Math.sin(e*Math.PI)*60;
+    if(f.k>=1){flying.splice(k,1);plate++}
+  }
+  shake=Math.max(0,shake-dt);
+  if(st==='end'&&clock>=endT)gameOver();
+}
+
+function text(s,px,py,c){
+  x.font='bold 11px "Pixelify Sans",sans-serif';x.textAlign='center';x.textBaseline='middle';
+  const w=x.measureText(s).width;px=Math.max(w/2+2,Math.min(W-w/2-2,px));px=Math.round(px);py=Math.round(py);
+  x.fillStyle='#1d0d07';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])x.fillText(s,px+a,py+b);
+  x.fillStyle=c;x.fillText(s,px,py);
+}
+
+function draw(){
+  x.save();
+  if(shake>0)x.translate(Math.round(rnd(-3,3)*shake*3),Math.round(rnd(-3,3)*shake*3));
+  x.drawImage(bg,0,0);
+  /* rail */
+  x.fillStyle='#5b5f66';x.fillRect(0,6,W,4);x.fillStyle='#8d939c';x.fillRect(0,6,W,1);
+  /* churros cayendo */
+  x.fillStyle='#5e0d12';x.fillRect(48,82,84,30);x.fillStyle='#b51d24';x.fillRect(50,84,80,26);
+  x.fillStyle='#5b5f66';x.fillRect(56,70,1,12);x.fillRect(123,70,1,12);
+  x.font='8px "Press Start 2P",monospace';x.textAlign='center';x.textBaseline='middle';
+  for(const f of falls)churroV(laneX(f.lane),f.y,f.big?24:20,f.big?10:8,0);
+  /* sarten */
+  x.fillStyle='#26252a';x.fillRect(6,PAN_T,W-12,PAN_B-PAN_T);x.fillRect(0,210,W,6);
+  x.fillStyle='#4a4950';x.fillRect(6,PAN_T,W-12,2);x.fillRect(0,210,6,1);x.fillRect(W-6,210,6,1);
+  x.fillStyle='#c98a14';x.fillRect(10,202,W-20,40);
+  x.fillStyle='#f0be48';x.fillRect(10,202,W-20,2);
+  x.fillStyle='#b37812';for(let i=1;i<N;i++)for(let yy=206;yy<240;yy+=4)x.fillRect(LX+LW*i,yy,1,2);
+  x.fillStyle='#ffe08a';
+  for(let k=0;k<22;k++){const bx=12+((k*53)%154),by=240-((k*17+clock*(14+k%5*4))%36);x.fillRect(bx,Math.round(by),1+(k%3===0),1)}
+  /* churros en el aceite */
+  for(let i=0;i<N;i++){
+    const c=L[i];if(!c)continue;
+    const cx=laneX(i),cy=214+Math.round(Math.sin(clock*3+c.ph));
+    churroH(cx,cy,c.big?34:30,c.big?10:8,c.p);
+    x.fillStyle='rgba(201,138,20,.55)';x.fillRect(cx-17,cy+3,34,2);
+    if(c.p>=.64&&c.p<=.76){const s=Math.floor(clock*8)%2;x.fillStyle='#ffffff';x.fillRect(cx+8,cy-9-s,1,5);x.fillRect(cx+6,cy-7-s,5,1);x.fillStyle='#fff07a';x.fillRect(cx-11,cy-7+s,1,3);x.fillRect(cx-12,cy-6+s,3,1)}
+    const bx=cx-14;
+    x.fillStyle='#4a2c06';x.fillRect(bx-1,229,30,5);x.fillRect(bx-2,230,32,3);
+    x.fillStyle='#e8a33a';x.fillRect(bx+Math.round(28*.55),230,Math.round(28*.3),3);
+    x.fillStyle='#fff07a';x.fillRect(bx+Math.round(28*.64),230,Math.round(28*.12),3);
+    x.fillStyle='#ffffff';x.fillRect(bx+Math.min(27,Math.round(28*c.p)),228,1,7);
+  }
+  /* quemador y llamas */
+  x.fillStyle='#2b2b30';x.fillRect(12,254,W-24,8);x.fillStyle='#45454c';x.fillRect(12,254,W-24,1);
+  const heat=Math.min(5,Math.floor(t/15));
+  for(let xx=16;xx<W-18;xx+=8){
+    const h=Math.max(2,Math.round(4+heat*.6+Math.sin(clock*22+xx)*2+Math.random()*1.5));
+    x.fillStyle='#3a7bd5';x.fillRect(xx,252,6,2);
+    x.fillStyle='#ff8c1a';x.fillRect(xx+1,252-h,4,h);
+    x.fillStyle='#ffd23f';x.fillRect(xx+2,253-h+2,2,Math.max(1,h-3));
+  }
+  x.font='8px "Press Start 2P",monospace';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#bdb6a8';
+  /* taza de chocolate */
+  x.fillStyle='#fafafa';x.fillRect(14,268,20,16);x.fillRect(34,272,4,2);x.fillRect(36,272,2,8);x.fillRect(34,278,4,2);
+  x.fillStyle='#d9d9d9';x.fillRect(14,282,20,2);
+  x.fillStyle='#4a2512';x.fillRect(15,268,18,3);
+  x.fillStyle='#c0262d';x.fillRect(14,275,20,2);
+  x.fillStyle='rgba(255,255,255,.55)';
+  for(let k=0;k<2;k++){const sy=262-((clock*10+k*7)%14);x.fillRect(20+k*6+Math.round(Math.sin(clock*3+k)*1.5),Math.round(sy),1,3)}
+  /* plato con churros servidos */
+  x.fillStyle='#d9d9d9';x.fillRect(110,283,62,3);
+  x.fillStyle='#fafafa';x.fillRect(112,280,58,3);x.fillRect(118,286,46,1);
+  for(let k=0;k<Math.min(plate,24);k++){const r=Math.floor(k/6),cl=k%6;churroH(122+cl*8+(r%2)*4,278-r*3,14,3,.66,true)}
+  /* churrera */
+  const bob=drop?Math.round(Math.sin(clock*30)):0;
+  x.fillStyle='#5b5f66';x.fillRect(nz-2,8,4,7);
+  x.fillStyle='#b9c0c9';x.fillRect(nz-12,14+bob,24,28);
+  x.fillStyle='#8d949e';x.fillRect(nz-12,14+bob,3,28);
+  x.fillStyle='#e6ebf0';x.fillRect(nz+8,14+bob,2,28);
+  x.fillStyle='#7c838c';x.fillRect(nz-12,19+bob,24,1);x.fillRect(nz-12,37+bob,24,1);
+  x.fillStyle='#c0262d';x.fillRect(nz-12,26+bob,24,5);
+  x.fillStyle='#ffd23f';x.fillRect(nz-2,27+bob,4,3);
+  const cr=Math.floor(clock*(drop?14:2))%4;
+  x.fillStyle='#5b5f66';x.fillRect(nz+12,23+bob,6,2);
+  x.fillStyle='#c0262d';x.fillRect(nz+16+(cr===1?1:0),cr<2?18:24,4,6);
+  x.fillStyle='#8d949e';x.fillRect(nz-5,42,10,3);x.fillRect(nz-3,45,6,3);
+  x.fillStyle='#6f7680';x.fillRect(nz-2,48,4,2);
+  if(drop||(st==='play'&&nextSp-t<.25)){x.fillStyle=cc(0);x.fillRect(nz-2,50,4,3)}
+  /* lo demas */
+  for(const f of flying)churroH(f.x,f.y,f.big?20:16,f.big?6:4,f.p,true);
+  for(const q of parts){x.globalAlpha=Math.min(1,q.life*2);x.fillStyle=q.c;x.fillRect(Math.round(q.x),Math.round(q.y),q.s,q.s)}
+  x.globalAlpha=1;
+  for(const q of pops){q.el.style.top=(q.y/H*100)+'%';q.el.style.opacity=Math.min(1,q.life/q.max*2.5)}
+  x.globalAlpha=1;
+  x.restore();
+}
+
+function hud(){
+  const s=score+'|'+mult()+'|'+lives;
+  if(s===lastHud)return;lastHud=s;
+  $('sc').textContent=score;$('cb').textContent='x'+mult();
+  [...$('lv').children].forEach((e,i)=>e.classList.toggle('off',i>=lives));
+}
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(st!=='over'&&st!=='pause')update(dt);
+  draw();
+  if(st==='play'||st==='end')hud();
+  requestAnimationFrame(loop);
+}
+
+const RANKS=[[0,'Churrero en prácticas'],[3000,'Pinche de feria'],[10000,'Churrero de barrio'],[25000,'Maestro de la porra'],[50000,'Leyenda del aceite hirviendo']];
+let shareText='';
+function link(){return GAME_URL||location.href}
+function gameOver(){
+  st='over';hud();
+  const rec=score>best;if(rec){best=score;store.set('churreroTurbo.best',best)}
+  const rank=RANKS.filter(r=>score>=r[0]).pop()[1];
+  const mm=Math.floor(t/60),ss=String(Math.floor(t%60)).padStart(2,'0');
+  $('ot').textContent=score>=25000?'¡QUÉ MANERA DE FREÍR!':'¡SE TE QUEMARON!';
+  $('fs').textContent=score;
+  $('rk').textContent=rank;
+  $('stats').textContent='Perfectos: '+perf+' · Bien servidos: '+served+' · Tiempo: '+mm+':'+ss;
+  $('nr').textContent=rec&&score>0?'¡NUEVO RÉCORD!':'Tu récord: '+best;
+  shareText='🔥 He hecho '+score+' puntos en CHURRERO TURBO y frito '+perf+' churros perfectos. Rango: '+rank+'. Es el juego de Óscar R. Onrubia. ¿Te atreves a superarme o se te queman a la primera? 👉 '+link();
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(shareText);
+  $('tw').href='https://x.com/intent/post?text='+encodeURIComponent(shareText);
+  $('li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(link());
+  $('msg').textContent='';$('txt').hidden=true;
+  $('bestF').textContent=best;$('bestM').textContent=best;
+  $('over').classList.remove('hide');
+  snd(392,.15);snd(330,.15,'square',.05,0,.15);snd(262,.4,'square',.05,0,.3);
+}
+
+function start(){
+  audio();reset();st='play';lastHud='';hud();
+  for(const id of['menu','over','pause'])$(id).classList.add('hide');
+  snd(523,.08);snd(784,.12,'square',.05,0,.08);
+}
+function copy(okMsg){
+  const fail=()=>{const ta=$('txt');ta.value=shareText;ta.hidden=false;ta.focus();ta.select();$('msg').textContent='Copia este texto y pégalo donde quieras:'};
+  try{navigator.clipboard.writeText(shareText).then(()=>{$('msg').textContent=okMsg},fail)}catch(e){fail()}
+}
+
+$('play').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('resume').addEventListener('click',()=>{audio();st='play';$('pause').classList.add('hide')});
+$('share').addEventListener('click',()=>{
+  copy('¡Reto copiado! Pégalo en WhatsApp, LinkedIn o X.');
+  try{if(navigator.share)navigator.share({title:'Churrero Turbo',text:shareText}).catch(()=>{})}catch(e){}
+});
+for(const id of['wa','tw','li'])$(id).addEventListener('click',()=>copy(id==='li'?'Texto copiado: pégalo en tu publicación de LinkedIn.':'Texto copiado, por si lo necesitas.'));
+function setMute(){$('mute').textContent=muted?'Sonido: no':'Sonido: sí'}
+$('mute').addEventListener('click',()=>{muted=!muted;store.set('churreroTurbo.mute',muted?'1':'0');setMute();audio()});
+
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();if(st!=='play')return;
+  const r=cv.getBoundingClientRect(),gx=(e.clientX-r.left)/r.width*W;
+  pull(Math.max(0,Math.min(N-1,Math.floor((gx-LX)/LW))));
+});
+const KEYS={'1':0,'2':1,'3':2,'4':3,a:0,s:1,d:2,f:3};
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(st==='play'&&k in KEYS){pull(KEYS[k]);e.preventDefault();return}
+  if(st==='play'&&(k==='p'||k==='escape')){st='pause';$('pause').classList.remove('hide');return}
+  if((k===' '||k==='enter')&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){
+    if(st==='menu'||st==='over'){e.preventDefault();start()}
+    else if(st==='pause'){e.preventDefault();st='play';$('pause').classList.add('hide')}
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play'){st='pause';$('pause').classList.remove('hide')}});
+
+setMute();
+$('bestF').textContent=best;$('bestM').textContent=best;
+reset();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
