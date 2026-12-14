@@ -1,6 +1,6 @@
 # Minijuegos de Óscar
 
-Un minijuego nuevo cada semana, por [Óscar R. Onrubia](https://www.linkedin.com/in/oscaronrubia/).
+Minijuegos para resetear 2 minutos, de [Óscar R. Onrubia](https://www.linkedin.com/in/oscaronrubia/). Arcades y juegos sencillos para retar a tus compañeros a pagar el café. Uno nuevo cada semana.
 
 Jugar: https://oscaronrubia.github.io/juegos/
 
