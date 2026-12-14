@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Un día de campo con papá</title>
-<meta name="claude:search" content="Un día de campo con papá es un minijuego arcade de estética pixel de los 80, homenaje de Óscar R. Onrubia a su padre. El jugador acompaña a papá en un día de campo de tres tramos: el asado de cordero a la estaca (cortar cada parte cuando está dorada), la comida con los amigos (rellenar vasos de vino y contar chistes) y la pesca al atardecer (tocar el corcho cuando pica). En lugar de vidas tiene una barra de buen humor. Se juega en el móvil o con ratón y teclas, guarda el récord y permite compartir la puntuación.">
-<meta name="description" content="Cordero a la estaca, comida con amigos y pesca al atardecer con papá: un arcade de los 80 para el móvil. Un juego de Óscar R. Onrubia.">
+<meta name="claude:search" content="Un día de campo con papá es un minijuego arcade de estética pixel de los 80, homenaje de Óscar R. Onrubia a su padre. El jugador acompaña a papá en un día de campo de tres tramos: el asado de cordero abierto sobre las brasas (darle la vuelta cuando está dorado), la comida con los amigos (rellenar vasos de vino y contar chistes) y la pesca al atardecer (tocar el corcho cuando pica). En lugar de vidas tiene una barra de buen humor. Se juega en el móvil o con ratón y teclas, guarda el récord y permite compartir la puntuación.">
+<meta name="description" content="Cordero a la brasa, comida con amigos y pesca al atardecer con papá: un arcade de los 80 para el móvil. Un juego de Óscar R. Onrubia.">
 <meta property="og:title" content="Un día de campo con papá">
 <meta property="og:description" content="Asado, comida con amigos y pesca. ¿Llegas al anochecer con buen humor?">
 <meta property="og:image" content="https://oscaronrubia.github.io/juegos/dia-de-campo-con-papa/og.png">
@@ -222,7 +222,7 @@ function lights(night){for(let i=0;i<9;i++){const t=i/8,lx=30+150*t,ly=84+(1-Mat
 let st='menu',seg=0,segT=0,t=0,clock=0,score=0,humor=100,streak=0,banner=0,pose='idle',poseT=0,shake=0,endT=0,overReason='';
 let fails=0,curse=null;const CURSES=['#@%&!','%$#@*!','@#*%&!','&%#@!!','*@#%$!'];
 let fx=[],parts=[],stats,F=[],G=[],M=[],joke=null,nextJoke=0,flying=[];
-const SEGS=[{k:'asado',name:'EL ASADO',h0:10,h1:14,tip:'Corta cada parte dorada'},{k:'mesa',name:'LA COMIDA',h0:14,h1:18,tip:'Rellena vasos y cuenta chistes'},{k:'pesca',name:'LA PESCA',h0:18,h1:21,tip:'Toca el corcho cuando pique'}];
+const SEGS=[{k:'asado',name:'EL ASADO',h0:10,h1:14,tip:'Dale la vuelta cuando esté dorado'},{k:'mesa',name:'LA COMIDA',h0:14,h1:18,tip:'Rellena vasos y cuenta chistes'},{k:'pesca',name:'LA PESCA',h0:18,h1:21,tip:'Toca el corcho cuando pique'}];
 const SEGF=()=>({asado:[initAsado,upAsado,tapAsado,drawAsado],mesa:[initMesa,upMesa,tapMesa,drawMesa],pesca:[initPesca,upPesca,tapPesca,drawPesca]})[SEGS[seg].k];
 const mult=()=>Math.min(4,1+Math.floor(streak/5));
 function setPose(p,d=.7){pose=p;poseT=d}
@@ -278,69 +278,78 @@ function drawPesca(){
   }
 }
 
-/* ---------- tramo: asado (cordero a la estaca) ---------- */
-const LX=104,LY=214;
-const ZP=[[66,186],[142,186],[68,248],[140,248]]; // TL TR BL BR (paletillas arriba, piernas abajo)
-const ZN=['PALETILLA','PALETILLA','PIERNA','PIERNA'];
-let lamb=null,lambs=0,nextLamb=0;
-function newLamb(){const base=Math.max(2.8,6-Math.min(1,segT/SEG)*3);lamb={z:[0,1,2,3].map(i=>({p:rnd(0,.15),ct:base*rnd(.8,1.35),st:'cook'})),burnt:false,inT:0}}
-function initAsado(){lamb=null;nextLamb=.2;lambs=0}
+/* ---------- tramo: asado (cordero abierto sobre las brasas) ---------- */
+const LC=[[56,228],[124,228]];
+let lambs=[];
+function newLamb(i){const d=Math.min(1,segT/SEG);return{sides:['raw','raw'],down:0,p:0,ct:Math.max(2.6,5.4-d*2.6)*rnd(.85,1.2),f:0,in:0}}
+function initAsado(){lambs=[null,null];lambs.next=[.2,1.4]}
 function upAsado(dt,d){
-  if(!lamb){nextLamb-=dt;if(nextLamb<=0){newLamb();S.sizzle();if(lambs>0)pop('¡OTRO CORDERO!',LX,150,'#fff4dc')}return}
-  lamb.inT+=dt;
-  lamb.z.forEach((z,i)=>{if(z.st!=='cook')return;z.p+=dt/z.ct;
-    if(z.p>.85&&Math.random()<dt*14)parts.push({x:ZP[i][0]+rnd(-8,8),y:ZP[i][1]-4,vx:rnd(-3,3),vy:rnd(-24,-12),g:-4,life:rnd(.6,1.1),c:z.p>.97?'#3a3330':'#a09a94',s:2});
-    if(z.p>=1.08){z.st='burnt';lamb.burnt=true;stats.burnt++;bad('¡SE QUEMÓ!',ZP[i][0],ZP[i][1]-16,14);burst(ZP[i][0],ZP[i][1],14,['#2a2420','#4a423c','#ff7a1a'],30,-10,1.1);checkLamb()}});
+  for(let i=0;i<2;i++){let L=lambs[i];
+    if(!L){lambs.next[i]-=dt;if(lambs.next[i]<=0){lambs[i]=newLamb(i);S.sizzle()}continue}
+    L.in=Math.min(1,L.in+dt*3);if(L.f>0){L.f=Math.max(0,L.f-dt*3.5);continue}
+    L.p+=dt/L.ct;const[cx,cy]=LC[i];
+    if(L.p>.8&&Math.random()<dt*(L.p>1?30:12))parts.push({x:cx+rnd(-22,22),y:cy+rnd(-20,20),vx:rnd(-3,3),vy:rnd(-26,-14),g:-4,life:rnd(.6,1.2),c:L.p>.98?'#2a2420':'#b0aaa4',s:2});
+    if(L.p>=1.08){stats.burnt++;bad('¡SE QUEMÓ!',cx,cy-40,14);burst(cx,cy,16,['#2a2420','#4a423c','#ff7a1a'],30,-10,1.1);flipLamb(i,'burnt')}
+  }
 }
-function checkLamb(){if(lamb&&lamb.z.every(z=>z.st!=='cook')){if(!lamb.burnt){const p=500*mult();score+=p;addHumor(10);pop('¡CORDERO COMPLETO!',LX,140,'#7dff8a',true);pop('+'+p,LX,156,'#fff');S.great();setPose('wink',1)}lambs++;lamb=null;nextLamb=1.1}}
-function tapAsado(px,py){if(!lamb)return;const i=(px<LX?0:1)+(py<LY?0:2);const z=lamb.z[i];const[cx,cy]=ZP[i];
-  if(z.st!=='cook'){pop('...',cx,cy-12,'#fff');return}
-  if(z.p<.55){bad('¡CRUDO!',cx,cy-16,4);return}
-  const perfect=z.p>=.66&&z.p<=.84;stats.served++;if(perfect)stats.perfect++;
-  good(perfect?200:110,perfect?'¡EN SU PUNTO!':'¡AL PLATO!',cx,cy-16,perfect?'#7dff8a':'#ffd23f');(perfect?S.great:S.good)();
-  flying.push({k:0,sx:cx,sy:cy,tx:28+rnd(-8,8),ty:282,kind:'trozo'});burst(cx,cy,8,['#ff9a3a','#ffd23f'],30,80,.4);z.st='cut';checkLamb()}
-const RAW=[236,170,160],DONE=[196,110,48],BURNT=[48,28,18];
-function meatCol(p,k=1){let a,b,f;if(p<.75){a=RAW;b=DONE;f=p/.75}else{a=DONE;b=BURNT;f=Math.min(1,(p-.75)/.33)}return'rgb('+a.map((v,j)=>Math.round(Math.min(255,(v+(b[j]-v)*f)*k))).join(',')+')'}
-function drawPiece(k,cx,cy,p,side,sc=1){ // trozo de cordero en el plato
-  x.fillStyle='#1d0d07';x.beginPath();x.ellipse(cx,cy,9*sc,6*sc,0,0,7);x.fill();x.fillStyle=meatCol(p);x.beginPath();x.ellipse(cx,cy,8*sc,5*sc,0,0,7);x.fill();
-  x.fillStyle=meatCol(p,.8);x.beginPath();x.ellipse(cx-1*sc,cy+1*sc,4*sc,2*sc,0,0,7);x.fill();R('#f4e4c8',cx+6*sc,cy-1*sc,4*sc,2*sc)}
-function limb(ax,ay,bx,by,w0,w1,col,cut,burnt){ // pata ahusada con hueso
-  const dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy,ny=ux;
-  const poly=(o,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(ax+nx*(w0+o),ay+ny*(w0+o));x.quadraticCurveTo(ax+dx*.5+nx*(w0*.8+o),ay+dy*.5+ny*(w0*.8+o),bx+nx*(w1+o),by+ny*(w1+o));
-    x.lineTo(bx-nx*(w1+o),by-ny*(w1+o));x.quadraticCurveTo(ax+dx*.5-nx*(w0*.8+o),ay+dy*.5-ny*(w0*.8+o),ax-nx*(w0+o),ay-ny*(w0+o));x.closePath();x.fill()};
-  poly(1.3,'#1d0d07');poly(0,cut?'#e9dcc6':col);
-  if(!cut&&!burnt){x.strokeStyle='rgba(255,236,200,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(ax+nx*w0*.5,ay+ny*w0*.5);x.lineTo(bx+nx*w1*.4,by+ny*w1*.4);x.stroke();
-    x.strokeStyle='rgba(90,40,10,.35)';x.beginPath();x.moveTo(ax-nx*w0*.5,ay-ny*w0*.5);x.lineTo(bx-nx*w1*.5,by-ny*w1*.5);x.stroke()}
-  if(cut){x.strokeStyle='#bfae96';x.lineWidth=2.5;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke()}
-  const hx=bx+ux*7,hy=by+uy*7;x.lineCap='round';x.strokeStyle='#1d0d07';x.lineWidth=5.5;x.beginPath();x.moveTo(bx,by);x.lineTo(hx,hy);x.stroke();x.strokeStyle='#f4ead6';x.lineWidth=3;x.beginPath();x.moveTo(bx,by);x.lineTo(hx,hy);x.stroke();x.lineCap='butt'}
-function drawLamb(L,dy){
-  const z=L.z,col=i=>z[i].st==='burnt'?'#2a1a10':meatCol(z[i].p),cut=i=>z[i].st!=='cook'&&z[i].st!=='burnt',burnt=i=>z[i].st==='burnt';
-  // paletillas (arriba) y piernas (abajo, más gruesas)
-  limb(LX-16,LY-20+dy,ZP[0][0]-10,ZP[0][1]-12+dy,10,4,col(0),cut(0),burnt(0));limb(LX+16,LY-20+dy,ZP[1][0]+10,ZP[1][1]-12+dy,10,4,col(1),cut(1),burnt(1));
-  limb(LX-16,LY+22+dy,ZP[2][0]-10,ZP[2][1]+12+dy,13,4.5,col(2),cut(2),burnt(2));limb(LX+16,LY+22+dy,ZP[3][0]+10,ZP[3][1]+12+dy,13,4.5,col(3),cut(3),burnt(3));
-  // cuerpo abierto
-  const body=(o,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(LX,LY-38+dy-o);x.bezierCurveTo(LX+26+o,LY-36+dy,LX+30+o,LY+20+dy,LX+16+o,LY+40+dy+o);x.lineTo(LX-16-o,LY+40+dy+o);x.bezierCurveTo(LX-30-o,LY+20+dy,LX-26-o,LY-36+dy,LX,LY-38+dy-o);x.fill()};
-  body(1.5,'#1d0d07');
-  for(let q=0;q<4;q++){x.save();x.beginPath();x.rect(q%2?LX:LX-40,q<2?LY-45+dy:LY+dy,40,45);x.clip();body(0,cut(q)?'#e9dcc6':col(q));
-    if(!cut(q)&&!burnt(q)){x.fillStyle='rgba(255,235,200,.22)';x.beginPath();x.ellipse(LX-9,LY-12+dy,7,16,0,0,7);x.fill()}x.restore()}
-  // cuello cortado arriba y costillas
-  x.fillStyle='#1d0d07';x.beginPath();x.ellipse(LX,LY-38+dy,7,4,0,0,7);x.fill();x.fillStyle='#c8605a';x.beginPath();x.ellipse(LX,LY-38+dy,5.5,2.5,0,0,7);x.fill();
-  x.strokeStyle='rgba(70,30,10,.5)';x.lineWidth=1;for(let k=-3;k<=2;k++){const yy=LY+dy+k*8;x.beginPath();x.moveTo(LX-21,yy+3);x.quadraticCurveTo(LX-11,yy-2,LX-2,yy);x.moveTo(LX+2,yy);x.quadraticCurveTo(LX+11,yy-2,LX+21,yy+3);x.stroke()}
-  R('rgba(70,30,10,.6)',LX-1,LY-34+dy,2,70);
+function flipLamb(i,res){const L=lambs[i];L.sides[L.down]=res;L.down=1-L.down;L.p=0;L.f=1;noise(.2,.04,2000);snd(420,.06,'triangle',.05);
+  if(L.sides.every(s=>s!=='raw')){const[cx,cy]=LC[i];stats.lambs++;
+    if(!L.sides.includes('burnt')){const both=L.sides.every(s=>s==='perfect');const p=(both?500:200)*mult();score+=p;addHumor(both?12:6);pop(both?'¡CORDERO PERFECTO!':'¡AL PLATO!',cx,cy-44,both?'#7dff8a':'#ffd23f',true);pop('+'+p,cx,cy-30,'#fff');S.great();setPose('wink',1)}
+    flying.push({k:0,sx:cx,sy:cy,tx:32,ty:284,kind:'lamb'});lambs[i]=null;lambs.next[i]=rnd(.6,1.2)}}
+function tapAsado(px){const i=px<90?0:1;const L=lambs[i];const[cx,cy]=LC[i];
+  if(!L||L.f>0){return}
+  if(L.p<.55){bad('¡CRUDO!',cx,cy-40,4);return}
+  const perfect=L.p>=.66&&L.p<=.86;stats.served++;if(perfect)stats.perfect++;
+  good(perfect?150:80,perfect?'¡EN SU PUNTO!':'¡VUELTA!',cx,cy-40,perfect?'#7dff8a':'#ffd23f');(perfect?S.great:S.good)();
+  burst(cx,cy,10,['#ff9a3a','#ffd23f'],34,80,.45);flipLamb(i,perfect?'perfect':'ok')}
+const RAW=[236,160,150],DONE=[218,140,46],BURNT=[40,24,16];
+function meatCol(p,k=1){let a,b,f;if(p<.75){a=RAW;b=DONE;f=Math.max(0,(p-.15)/.6)}else{a=DONE;b=BURNT;f=Math.min(1,(p-.86)/.22);f=Math.max(0,f)}return'rgb('+a.map((v,j)=>Math.round(Math.min(255,(v+(b[j]-v)*f)*k))).join(',')+')'}
+const SIDE={raw:['#eca096','#f6d0c4'],ok:['#c8782e','#e6a050'],perfect:['#d88a30','#ffc060'],burnt:['#3a2418','#5a3a28']};
+function lambShape(cx,cy,o,sc=1){ // cordero abierto visto desde arriba
+  const P=(pts)=>{x.beginPath();pts.forEach(([a,b],k)=>{const X=cx+a*sc,Y=cy+b*sc;k?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fill()};
+  // cuerpo
+  x.beginPath();x.ellipse(cx,cy,(16+o)*sc,(26+o)*sc,0,0,7);x.fill();
+  // patas delanteras (arriba) y traseras (abajo, más gruesas)
+  for(const s of[-1,1]){P([[s*8,-16+o*0],[s*(26+o),-30-o],[s*(29+o),-27+o],[s*(14+o),-8]]);P([[s*7,14],[s*(26+o),32+o],[s*(21-o),36+o],[s*2,22+o]])}
+  // cuello
+  x.beginPath();x.ellipse(cx,cy-25*sc,(7+o)*sc,(5+o)*sc,0,0,7);x.fill();
 }
+function drawLamb(cx,cy,L,sc=1){
+  const up=L?L.sides[1-L.down]:'ok',[c1,c2]=SIDE[up];
+  // borde: el lado que se está haciendo abajo asoma por el contorno
+  x.fillStyle='#1d0d07';lambShape(cx,cy,2.2,sc);
+  x.fillStyle=L?meatCol(L.p):c1;lambShape(cx,cy,1.2,sc);
+  x.fillStyle=c1;lambShape(cx,cy,0,sc);
+  if(sc<1)return;
+  // grasa y costillas
+  x.fillStyle=c2;x.beginPath();x.ellipse(cx-5,cy-6,5,12,0,0,7);x.fill();
+  x.strokeStyle=up==='burnt'?'rgba(0,0,0,.5)':'rgba(90,40,15,.45)';x.lineWidth=1;
+  for(let k=-2;k<=2;k++){const yy=cy+k*6;x.beginPath();x.moveTo(cx-13,yy+2);x.quadraticCurveTo(cx-6,yy-2,cx-1,yy);x.moveTo(cx+1,yy);x.quadraticCurveTo(cx+6,yy-2,cx+13,yy+2);x.stroke()}
+  R(up==='burnt'?'#1a100a':'rgba(90,40,15,.6)',cx-1,cy-22,2,44);
+  if(up!=='raw'&&up!=='burnt'){x.strokeStyle='rgba(70,25,5,.55)';x.lineWidth=2;for(let k=-3;k<=3;k++){const yy=cy+k*6+3;const hw=Math.sqrt(Math.max(0,1-(k*6+3)**2/676))*14;x.beginPath();x.moveTo(cx-hw,yy);x.lineTo(cx+hw,yy);x.stroke()}}
+  // huesos de las patas
+  for(const[a,b]of[[-28,-29],[28,-29],[-24,35],[24,35]]){R('#1d0d07',cx+a-2,cy+b-2,5,5);R('#f4ead6',cx+a-1,cy+b-1,3,3)}
+}
+function drawPiece(k,cx,cy){drawLamb(cx,cy,null,.32)}
 function drawAsado(){
   x.drawImage(BG.asado,0,0);
-  papa(pose,4,98);curseBubble(2,76);
-  const r=seeded(3);for(let i=0;i<80;i++){const a=10+Math.floor(r()*160),b=190+Math.floor(r()*76),ph=r()*6;const v=Math.sin(clock*4+ph);R(v>.3?'#ffb030':v>-.3?'#ff6a1a':'#a02808',a,b,2,1)}
-  // estaca: palo vertical y barras en cruz (detrás y delante)
-  R('#1d0d07',LX-2,146,4,140);R('#4a3a30',LX-1,146,2,140);
-  const dy=lamb?Math.round((1-Math.min(1,lamb.inT*3))*-30):0;
-  if(lamb)drawLamb(lamb,dy);
-  x.strokeStyle='#26201c';x.lineWidth=1.6;x.lineCap='butt';x.beginPath();x.moveTo(50,198);x.lineTo(158,198);x.moveTo(52,236);x.lineTo(156,236);x.moveTo(56,168);x.lineTo(152,268);x.moveTo(152,168);x.lineTo(56,268);x.stroke();
-  if(lamb)lamb.z.forEach((z,i)=>{if(z.st!=='cook')return;const[cx,cy]=ZP[i];const bx=cx-13,by=cy+(i<2?-22:14);
-    R('#1d0d07',bx-1,by-1,28,5);R('#5e0d12',bx,by,26,3);R('#3a6a2a',bx+Math.round(26*.55/1.08),by,Math.round(26*.11/1.08),3);R('#7dff8a',bx+Math.round(26*.66/1.08),by,Math.round(26*.18/1.08),3);R('#fff',bx+Math.min(25,Math.round(26*z.p/1.08)),by-2,1,7);
-    if(z.p>=.62&&z.p<=.9){const b=Math.floor(clock*8)%2;txt('¡CORTA!',cx,by+(i<2?-7:12)-b,'#ffd23f',10)}});
-  for(let k=0;k<Math.min(stats.served,10);k++)drawPiece('',18+(k%5)*7,284-Math.floor(k/5)*4,.75,1,.6);
+  papa(pose,68,96);curseBubble(56,74);
+  const r=seeded(3);for(let i=0;i<90;i++){const a=10+Math.floor(r()*160),b=190+Math.floor(r()*76),ph=r()*6;const v=Math.sin(clock*4+ph);R(v>.3?'#ffb030':v>-.3?'#ff6a1a':'#a02808',a,b,2,1)}
+  for(let i=0;i<2;i++){const L=lambs[i];const[cx,cy]=LC[i];
+    if(L){x.save();const sy=L.f>0?Math.max(.08,Math.abs(Math.cos(L.f*Math.PI))):1;const lift=L.f>0?-Math.sin(L.f*Math.PI)*10:-(1-L.in)*20;
+      x.translate(cx,cy+lift);x.scale(.8,sy*.8);x.translate(-cx,-cy);drawLamb(cx,cy,L);x.restore();
+      // barra de punto del lado de abajo
+      const bx=cx-24,by=178,w=48;R('#1d0d07',bx-1,by-1,w+2,7);
+      R('#eca096',bx,by,Math.round(w*.55/1.08),5);R('#c8782e',bx+Math.round(w*.55/1.08),by,Math.round(w*.45/1.08),5);R('#7dff8a',bx+Math.round(w*.66/1.08),by,Math.round(w*.2/1.08),5);R('#2a1a10',bx+Math.round(w/1.08),by,w-Math.round(w/1.08),5);
+      R('#fff',bx+Math.min(w-1,Math.round(w*L.p/1.08)),by-2,2,9);
+      if(L.f===0&&L.p>=.6&&L.p<1){const b=Math.floor(clock*8)%2;txt('¡VUELTA!',cx,by-8-b,L.p>=.66&&L.p<=.86?'#7dff8a':'#ffd23f',11)}
+      else if(L.f===0&&L.p>=1){txt('¡SE QUEMA!',cx,by-8,'#ff5a3c',11)}
+      for(let k=0;k<2;k++){const s=L.sides[k];if(s!=='raw')R(SIDE[s][0],cx-6+k*8,by+8,5,3)}
+    }
+  }
+  // parrilla por encima
+  for(let i=0;i<13;i++)R('rgba(30,30,30,.55)',16+i*12,196,1,64);R('rgba(30,30,30,.6)',14,196,152,1);R('rgba(30,30,30,.6)',14,259,152,1);
+  for(let k=0;k<Math.min(stats.lambs,6);k++)drawLamb(18+(k%3)*14,284-Math.floor(k/3)*5,null,.3);
 }
 
 /* ---------- tramo 3: sobremesa ---------- */
@@ -396,7 +405,7 @@ function hud(){
 }
 
 /* ---------- flujo ---------- */
-function reset(){fails=0;curse=null;score=0;humor=100;streak=0;seg=0;segT=0;t=0;fx=[];parts=[];flying=[];pose='idle';poseT=0;stats={fish:0,lost:0,served:0,perfect:0,burnt:0,poured:0,dry:0,jokes:0};startSeg(0)}
+function reset(){fails=0;curse=null;score=0;humor=100;streak=0;seg=0;segT=0;t=0;fx=[];parts=[];flying=[];pose='idle';poseT=0;stats={lambs:0,fish:0,lost:0,served:0,perfect:0,burnt:0,poured:0,dry:0,jokes:0};startSeg(0)}
 function startSeg(i){seg=i;segT=0;st='banner';banner=1.8;SEGF()[0]();S.seg()}
 function update(dt){
   clock+=dt;poseT-=dt;if(poseT<=0)pose='idle';if(curse){curse.t-=dt;if(curse.t<=0)curse=null}shake=Math.max(0,shake-dt);
@@ -417,7 +426,7 @@ function draw(){
   else SEGF()[3](false);
   for(const f of flying){const e=f.k,px=f.sx+(f.tx-f.sx)*e,py=f.sy+(f.ty-f.sy)*e-Math.sin(e*Math.PI)*50;
     if(f.kind==='fish'||f.kind==='bigfish'){const s=f.kind==='bigfish'?1.4:1;x.fillStyle='#1d0d07';x.beginPath();x.ellipse(px,py,7*s,4*s,e*6,0,7);x.fill();x.fillStyle=f.kind==='bigfish'?'#c0c8d0':'#f0a040';x.beginPath();x.ellipse(px,py,6*s,3*s,e*6,0,7);x.fill()}
-    else drawPiece('',px,py,.75,1,.8)}
+    else drawLamb(px,py,null,.4)}
   for(const q of parts){x.globalAlpha=Math.max(0,Math.min(1,q.life*2));R(q.c,Math.round(q.x),Math.round(q.y),q.s,q.s)}x.globalAlpha=1;
   for(const q of fx){x.globalAlpha=Math.min(1,q.life/q.max*2.5);txt(q.s,q.x,q.y,q.c,q.big?13:11)}x.globalAlpha=1;
   if(st==='banner'){const s=SEGS[seg];R('rgba(29,13,7,.78)',0,112,W,62);R('#ffd23f',0,112,W,2);R('#ffd23f',0,172,W,2);
@@ -439,9 +448,9 @@ function gameOver(){
   $('ot').textContent=overReason==='noche'?'¡QUÉ DÍA TAN BUENO!':'¡A ECHAR LA SIESTA!';
   $('od').textContent=overReason==='noche'?'De vuelta a la mesa al anochecer, todos juntos.':'Se te acabó el buen humor... pero mañana hay otro día de campo.';
   $('fs').textContent=score;$('rk').textContent=rank;
-  $('stats').textContent='Cortes al punto: '+stats.perfect+'/'+stats.served+' · Vinos: '+stats.poured+' · Risas: '+stats.jokes+' · Peces: '+stats.fish;
+  $('stats').textContent='Corderos: '+stats.lambs+' · Vueltas al punto: '+stats.perfect+'/'+stats.served+' · Vinos: '+stats.poured+' · Risas: '+stats.jokes+' · Peces: '+stats.fish;
   $('nr').textContent=rec&&score>0?'¡NUEVO RÉCORD!':'Tu récord: '+best;
-  shareText='🎣🔥🍷 He hecho '+score+' puntos en UN DÍA DE CAMPO CON PAPÁ: '+stats.served+' cortes de cordero a la estaca, '+stats.jokes+' ataques de risa y '+stats.fish+' peces. Rango: '+rank+'. Un juego de Óscar R. Onrubia. ¿Me superas? 👉 '+GAME_URL;
+  shareText='🎣🔥🍷 He hecho '+score+' puntos en UN DÍA DE CAMPO CON PAPÁ: '+stats.lambs+' corderos a la brasa, '+stats.jokes+' ataques de risa y '+stats.fish+' peces. Rango: '+rank+'. Un juego de Óscar R. Onrubia. ¿Me superas? 👉 '+GAME_URL;
   $('wa').href='https://wa.me/?text='+encodeURIComponent(shareText);
   $('tw').href='https://x.com/intent/post?text='+encodeURIComponent(shareText);
   $('li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(GAME_URL);
@@ -462,7 +471,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingC
 const KEYS={'1':0,'2':1,'3':2,'4':3};
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(st==='play'&&k in KEYS){const i=KEYS[k];e.preventDefault();
-    const k2=SEGS[seg].k;if(k2==='pesca'){if(i<3)tapPesca(FX[i])}else if(k2==='asado')tapAsado(ZP[i][0],ZP[i][1]);else tapMesa(GX[i]+3,190);return}
+    const k2=SEGS[seg].k;if(k2==='pesca'){if(i<3)tapPesca(FX[i])}else if(k2==='asado'){if(i<2)tapAsado(LC[i][0])}else tapMesa(GX[i]+3,190);return}
   if(st==='play'&&SEGS[seg].k==='mesa'&&k===' '){e.preventDefault();tapMesa(20,200);return}
   if((st==='play'||st==='banner')&&(k==='p'||k==='escape')){$('pause').dataset.prev=st;st='pause';$('pause').classList.remove('hide');return}
   if((k===' '||k==='enter')&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){
@@ -471,7 +480,7 @@ document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(st==='play'||st==='banner')){$('pause').dataset.prev=st;st='pause';$('pause').classList.remove('hide')}});
 setMute();$('bestM').textContent=best;$('bestF').textContent=best;
 Promise.all([loadImg('papa',$('a-papa').src),loadImg('friends',$('a-friends').src),document.fonts?document.fonts.load('bold 12px "Pixelify Sans"').catch(()=>{}):0,document.fonts?document.fonts.load('6px "Press Start 2P"').catch(()=>{}):0]).then(()=>{buildBG();requestAnimationFrame(loop)});
-window.__game={get st(){return st},set st(v){st=v},tap,get seg(){return seg},skip(n){segT=SEG*n},state:()=>({st,seg,segT,score,humor,stats}),peek:()=>({lamb,M,F,joke}),setClockSeg(i){startSeg(i)}};
+window.__game={get st(){return st},set st(v){st=v},tap,get seg(){return seg},skip(n){segT=SEG*n},state:()=>({st,seg,segT,score,humor,stats}),peek:()=>({lambs,M,F,joke}),setClockSeg(i){startSeg(i)}};
 }
 
 </script>
