@@ -380,7 +380,7 @@ function drawMesa(night){
   x.drawImage(night?BG.noche:BG.mesa,0,0);lights(night);
   for(let i=0;i<4;i++){const m=M[i]||{};const mood=night||m.laugh>0?'laugh':m.empty||m.lv<.25?'wait':'happy';friend(i,mood,FRX[i]-13,149+(i%2?-2:0)+(m.laugh>0?Math.round(Math.sin(clock*20)):0))}
   R('#1d0d07',50,180,128,56);
-  for(let i=0;i<16;i++)for(let j=0;j<7;j++)R((i+j)%2?(night?'#bdb6a8':'#fff4dc'):(night?'#8a2a20':'#d23a2c'),51+i*8,181+j*8,Math.min(8,177-(51+i*8)),8);
+  R(night?'#b8b0a0':'#f6eedc',51,181,126,48);for(let k=0;k<126;k+=9)R(night?'#aaa294':'#ebe0c8',51+k,181,1,48);for(let k=0;k<48;k+=9)R(night?'#aaa294':'#ebe0c8',51,181+k,126,1);R(night?'#2a4a6a':'#3a6ea8',51,222,126,4);R(night?'#3a5a7a':'#5a8ec8',51,222,126,1);
   R('rgba(0,0,0,.2)',51,229,126,6);R('#5e3a1a',56,236,5,34);R('#5e3a1a',168,236,5,34);
   const plate=(a,b,f)=>{x.fillStyle='#1d0d07';x.beginPath();x.ellipse(a,b,11,5,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(a,b,10,4,0,0,7);x.fill();x.fillStyle=f;x.beginPath();x.ellipse(a,b-1,6,2.5,0,0,7);x.fill()};
   plate(82,212,'#c06030');plate(150,216,'#e8c040');R('#1d0d07',106,200,22,14);R('#e0b070',107,201,20,12);R('#c08a40',107,201,20,2);
