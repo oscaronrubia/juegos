@@ -113,7 +113,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
       </div>
     </div>
   </div>
-  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · <a class="by" href="../">Más juegos</a></p>
+  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · v1.4 · <a class="by" href="../">Más juegos</a></p>
 </main>
 <script>
 {
@@ -127,7 +127,7 @@ const laneX=i=>LX+LW*i+LW/2;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let best=+store.get('churreroTurbo.best')||0;
 let muted=store.get('churreroTurbo.mute')==='1';
-let st='menu',CD=[0,0,0,0],L,falls,parts,pops,flying,drop,score,lives,combo,perf,served,t,nextSp,nz=W/2,shake=0,plate=0,lvlShown=0,endT=0,clock=0,lastHud='';
+let st='menu',CD=[0,0,0,0],hist=[],L,falls,parts,pops,flying,drop,score,lives,combo,perf,served,t,nextSp,nz=W/2,shake=0,plate=0,lvlShown=0,endT=0,clock=0,lastHud='';
 
 /* sonido */
 let ac=null;
@@ -191,7 +191,7 @@ const bg=document.createElement('canvas');bg.width=W;bg.height=H;
 
 function reset(){
   if(pops)for(const q of pops)q.el.remove();
-  L=[null,null,null,null];CD=[0,0,0,0];falls=[];parts=[];pops=[];flying=[];drop=null;
+  L=[null,null,null,null];CD=[0,0,0,0];hist=[];falls=[];parts=[];pops=[];flying=[];drop=null;
   score=0;lives=3;combo=0;perf=0;served=0;t=0;nextSp=.4;shake=0;plate=0;lvlShown=0;
 }
 const mult=()=>Math.min(5,1+Math.floor(combo/4));
@@ -235,14 +235,16 @@ function update(dt){
     if(!drop&&t>=nextSp){
       const free=[0,1,2,3].filter(i=>!L[i]&&t>=CD[i]&&!falls.some(f=>f.lane===i));
       const any=[0,1,2,3].filter(i=>!falls.some(f=>f.lane===i));
-      const pool=free.length&&Math.random()<.5?free:any;
+      const bad=i=>{const n=hist.length;if(n<1)return false;const a=hist[n-1],d=(i-a+4)%4;if(d===0)return true;if(n<2)return false;const d0=(a-hist[n-2]+4)%4;return d===d0&&(d===1||d===3)};
+      const ok=arr=>arr.filter(i=>!bad(i));
+      let pool=free.length&&Math.random()<.5?free:any;if(ok(pool).length)pool=ok(pool);
       if(pool.length){drop={lane:pool[Math.floor(Math.random()*pool.length)],big:Math.random()<.12}}
       else nextSp=t+.15;
     }
     if(drop){
       const tx=laneX(drop.lane),sp=(340+t*4)*dt;
       nz+=Math.max(-sp,Math.min(sp,tx-nz));
-      if(Math.abs(tx-nz)<.5&&!L[drop.lane]&&t>=CD[drop.lane]){nz=tx;falls.push({lane:drop.lane,big:drop.big,y:46,vy:30});snd(180,.12,'triangle',.06,90);drop=null;nextSp=t+(demo?1.1:gap())}
+      if(Math.abs(tx-nz)<.5&&!L[drop.lane]&&t>=CD[drop.lane]){nz=tx;hist.push(drop.lane);if(hist.length>3)hist.shift();falls.push({lane:drop.lane,big:drop.big,y:46,vy:30});snd(180,.12,'triangle',.06,90);drop=null;nextSp=t+(demo?1.1:gap())}
     }
   }
   for(let k=falls.length-1;k>=0;k--){
