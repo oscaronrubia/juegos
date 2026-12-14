@@ -113,7 +113,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
       </div>
     </div>
   </div>
-  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · v1.4 · <a class="by" href="../">Más juegos</a></p>
+  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · v1.5 · <a class="by" href="../">Más juegos</a></p>
 </main>
 <script>
 {
@@ -196,7 +196,7 @@ function reset(){
 }
 const mult=()=>Math.min(5,1+Math.floor(combo/4));
 const cookTime=big=>Math.max(1.4,3.6-t*.035)*(big?1.35:1)*rnd(.6,1.5);
-const gap=()=>Math.max(.5,1-t*.012)*rnd(.8,1.2);
+const gap=()=>Math.max(.4,1-t*.012)*rnd(.8,1.2);
 
 function pop(px,py,txt,c,big){
   const el=document.createElement('div');el.textContent=txt;el.style.color=c;if(big)el.className='bg';
@@ -219,7 +219,7 @@ function pull(i){
     burst(laneX(i),OIL,lab==='¡PERFECTO!'?12:6,['#fff07a','#ffd23f','#ffffff'],50,60,.6)}
   pop(laneX(i),OIL-14,lab,col);
   if(pts)pop(laneX(i),OIL-4,(pts>0?'+':'')+pts+(m>1?' x'+m:''),pts>0?'#ffffff':'#ff5a3c');
-  L[i]=null;CD[i]=t+rnd(.1,.9);
+  L[i]=null;CD[i]=t+rnd(.05,.45);
   flying.push({x:laneX(i),y:OIL,sx:laneX(i),sy:OIL,p,big:c.big,k:0,tx:132+Math.random()*24,ty:276});
 }
 
@@ -232,16 +232,17 @@ function update(dt){
   }
   /* aparicion de churros */
   if(st==='play'||demo){
-    if(!drop&&t>=nextSp){
-      const free=[0,1,2,3].filter(i=>!L[i]&&t>=CD[i]&&!falls.some(f=>f.lane===i));
+    if(!drop&&t>=nextSp&&L.filter(Boolean).length+falls.length<3){
+      const free=[0,1,2,3].filter(i=>!L[i]&&!falls.some(f=>f.lane===i));
       const any=[0,1,2,3].filter(i=>!falls.some(f=>f.lane===i));
-      const bad=i=>{const n=hist.length;if(n<1)return false;const a=hist[n-1],d=(i-a+4)%4;if(d===0)return true;if(n<2)return false;const d0=(a-hist[n-2]+4)%4;return d===d0&&(d===1||d===3)};
+      const bad=i=>{const n=hist.length;if(n<1)return false;const a=hist[n-1],d=(i-a+4)%4;if(n<2)return false;const d0=(a-hist[n-2]+4)%4;return d===d0&&(d===1||d===3)};
       const ok=arr=>arr.filter(i=>!bad(i));
-      let pool=free.length&&Math.random()<.5?free:any;if(ok(pool).length)pool=ok(pool);
-      if(pool.length){drop={lane:pool[Math.floor(Math.random()*pool.length)],big:Math.random()<.12}}
+      let pool=free.length?free:any;if(ok(pool).length)pool=ok(pool);
+      if(pool.length){drop={lane:pool[Math.floor(Math.random()*pool.length)],big:Math.random()<.12,w:0}}
       else nextSp=t+.15;
     }
     if(drop){
+      if(L[drop.lane]&&(drop.w+=dt)>.35){const fr=[0,1,2,3].filter(i=>!L[i]&&t>=CD[i]&&!falls.some(f=>f.lane===i)&&i!==hist[hist.length-1]);if(fr.length){drop.lane=fr[Math.floor(Math.random()*fr.length)];drop.w=0}}
       const tx=laneX(drop.lane),sp=(340+t*4)*dt;
       nz+=Math.max(-sp,Math.min(sp,tx-nz));
       if(Math.abs(tx-nz)<.5&&!L[drop.lane]&&t>=CD[drop.lane]){nz=tx;hist.push(drop.lane);if(hist.length>3)hist.shift();falls.push({lane:drop.lane,big:drop.big,y:46,vy:30});snd(180,.12,'triangle',.06,90);drop=null;nextSp=t+(demo?1.1:gap())}
@@ -261,7 +262,7 @@ function update(dt){
     if(demo&&c.p>=.7){pull(i);continue}
     if(c.p>.8&&Math.random()<(c.p-.78)*dt*45)parts.push({x:laneX(i)+rnd(-10,10),y:OIL-3,vx:rnd(-4,4),vy:rnd(-22,-12),g:-4,life:rnd(.8,1.3),c:c.p>.92?'#3a3330':'#9a948e',s:2});
     if(c.p>=1){
-      L[i]=null;CD[i]=t+rnd(.1,.9);
+      L[i]=null;CD[i]=t+rnd(.05,.45);
       if(st==='play'){lives--;combo=0;shake=.35;snd(140,.45,'sawtooth',.07,50);hiss(.4,.06)
         if(lives<=0){st='end';endT=clock+1.1}}
       pop(laneX(i),OIL-14,'¡QUEMADO!','#ff5a3c');
