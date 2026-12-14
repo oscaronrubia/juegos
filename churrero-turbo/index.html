@@ -84,7 +84,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
       <div class="ov" id="menu">
         <p class="small">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a></p>
         <h2>¡QUE NO SE QUEMEN!</h2>
-        <p>Caen churros a la sartén. Sácalos cuando estén <b>dorados</b>. Si se queman, pierdes una vida. Y cada vez va más rápido.</p>
+        <p>Caen churros a la sartén. Sácalos cuando estén <b>dorados</b>. Si los sacas crudos, te restan puntos. Si se queman, pierdes una vida. Y cada vez va más rápido.</p>
         <div class="legend"><span><i style="background:#f6e4b0"></i>Crudo</span><span><i style="background:#eeb854"></i>Dorado</span><span><i style="background:#2e1c12"></i>Quemado</span></div>
         <p class="small">Móvil: toca el carril del churro. Ordenador: clic o teclas 1 2 3 4.</p>
         <button class="go" id="play" type="button">JUGAR</button>
@@ -209,16 +209,16 @@ function pull(i){
   if(i<0||i>=N)return;
   const c=L[i];if(!c)return;
   const p=c.p;let lab,pts,col,good=false;
-  if(p<.35){lab='¡CRUDO!';pts=0;combo=0;col='#f6e4b0';snd(220,.18,'square',.05,110)}
+  if(p<.35){lab='¡CRUDO!';pts=-30;combo=0;col='#f6e4b0';snd(220,.18,'square',.05,110)}
   else if(p<.55){lab='PÁLIDO';pts=30;combo=0;col='#f6e4b0';snd(330,.08)}
   else if(p>=.64&&p<=.76){lab='¡PERFECTO!';pts=150;combo++;perf++;good=true;col='#fff07a'}
   else if(p<.85){lab='¡DORADO!';pts=100;combo++;good=true;col='#ffd23f'}
   else{lab='TOSTADITO';pts=40;combo=0;col='#e8a070';snd(260,.1)}
-  const m=good?mult():1;pts*=m*(c.big?2:1);score+=pts;
+  const m=good?mult():1;pts*=m*(c.big?2:1);score=Math.max(0,score+pts);
   if(good){served++;snd(660,.07);snd(lab==='¡PERFECTO!'?1320:990,.12,'square',.05,0,.06);
     burst(laneX(i),OIL,lab==='¡PERFECTO!'?12:6,['#fff07a','#ffd23f','#ffffff'],50,60,.6)}
   pop(laneX(i),OIL-14,lab,col);
-  if(pts)pop(laneX(i),OIL-4,'+'+pts+(m>1?' x'+m:''),'#ffffff');
+  if(pts)pop(laneX(i),OIL-4,(pts>0?'+':'')+pts+(m>1?' x'+m:''),pts>0?'#ffffff':'#ff5a3c');
   L[i]=null;
   flying.push({x:laneX(i),y:OIL,sx:laneX(i),sy:OIL,p,big:c.big,k:0,tx:132+Math.random()*24,ty:276});
 }
