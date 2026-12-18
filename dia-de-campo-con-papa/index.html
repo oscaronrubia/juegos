@@ -303,7 +303,8 @@ function tapAsado(px){const i=px<62?0:px<118?1:2;const L=lambs[i];const[cx,cy]=L
   good(perfect?150:80,perfect?'¡AL PUNTO!':'¡VUELTA!',cx,cy-30,perfect?'#7dff8a':'#ffd23f');(perfect?S.great:S.good)();
   burst(cx,cy,10,['#ff9a3a','#ffd23f'],34,80,.45);flipLamb(i,perfect?'perfect':'ok')}
 const RAW=[236,160,150],DONE=[218,140,46],BURNT=[40,24,16];
-function meatCol(p,k=1){let a,b,f;if(p<.75){a=RAW;b=DONE;f=Math.max(0,(p-.15)/.6)}else{a=DONE;b=BURNT;f=Math.min(1,(p-.86)/.22);f=Math.max(0,f)}return'rgb('+a.map((v,j)=>Math.round(Math.min(255,(v+(b[j]-v)*f)*k))).join(',')+')'}
+const BROWN=[140,72,26];
+function meatCol(p,k=1){let a,b,f;if(p<.66){a=RAW;b=DONE;f=Math.max(0,p/.66)}else if(p<.86){a=DONE;b=BROWN;f=(p-.66)/.2*.35}else{a=BROWN;b=BURNT;f=Math.min(1,(p-.86)/.22)}return'rgb('+a.map((v,j)=>Math.round(Math.min(255,(v+(b[j]-v)*f)*k))).join(',')+')'}
 const SIDE={raw:['#eca096','#f6d0c4'],ok:['#c8782e','#e6a050'],perfect:['#d88a30','#ffc060'],burnt:['#3a2418','#5a3a28']};
 function lambShape(cx,cy,o,sc=1){ // cordero abierto visto desde arriba
   const P=(pts)=>{x.beginPath();pts.forEach(([a,b],k)=>{const X=cx+a*sc,Y=cy+b*sc;k?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fill()};
@@ -319,7 +320,7 @@ function drawLamb(cx,cy,L,sc=1){
   // borde: el lado que se está haciendo abajo asoma por el contorno
   x.fillStyle='#1d0d07';lambShape(cx,cy,2.2,sc);
   x.fillStyle=L?meatCol(L.p):c1;lambShape(cx,cy,1.2,sc);
-  x.fillStyle=c1;lambShape(cx,cy,0,sc);
+  x.fillStyle=c1;lambShape(cx,cy,-2.6,sc);
   if(sc<1)return;
   // grasa y costillas
   x.fillStyle=c2;x.beginPath();x.ellipse(cx-5,cy-6,5,12,0,0,7);x.fill();
@@ -327,6 +328,7 @@ function drawLamb(cx,cy,L,sc=1){
   for(let k=-2;k<=2;k++){const yy=cy+k*6;x.beginPath();x.moveTo(cx-13,yy+2);x.quadraticCurveTo(cx-6,yy-2,cx-1,yy);x.moveTo(cx+1,yy);x.quadraticCurveTo(cx+6,yy-2,cx+13,yy+2);x.stroke()}
   R(up==='burnt'?'#1a100a':'rgba(90,40,15,.6)',cx-1,cy-22,2,44);
   if(up!=='raw'&&up!=='burnt'){x.strokeStyle='rgba(70,25,5,.55)';x.lineWidth=2;for(let k=-3;k<=3;k++){const yy=cy+k*6+3;const hw=Math.sqrt(Math.max(0,1-(k*6+3)**2/676))*14;x.beginPath();x.moveTo(cx-hw,yy);x.lineTo(cx+hw,yy);x.stroke()}}
+  if(L&&L.p>.86){x.fillStyle='rgba(25,12,5,'+Math.min(.8,(L.p-.86)/.22*.8).toFixed(2)+')';lambShape(cx,cy,1.2,sc)}
   // huesos de las patas
   for(const[a,b]of[[-28,-29],[28,-29],[-24,35],[24,35]]){R('#1d0d07',cx+a-2,cy+b-2,5,5);R('#f4ead6',cx+a-1,cy+b-1,3,3)}
 }
