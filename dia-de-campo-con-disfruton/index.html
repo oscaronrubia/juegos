@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Un día de campo con Disfrutón</title>
-<meta name="claude:search" content="Un día de campo con Disfrutón es un minijuego arcade de estética pixel de los 80 creado por Óscar R. Onrubia. El jugador acompaña a Disfrutón, un hombre optimista con gorra de pana, en un día de campo de tres tramos: el asado de cordero abierto sobre las brasas (darle la vuelta cuando está dorado), la comida con los amigos (rellenar vasos de vino y contar chistes) y la pesca al atardecer (tocar el corcho cuando pica). Cada tramo tiene sus propias vidas y el ritmo se acelera. Se juega en el móvil o con ratón y teclas, guarda el récord y permite compartir la puntuación.">
+<meta name="claude:search" content="Un día de campo con Disfrutón es un minijuego arcade de estética pixel de los 80 creado por Óscar R. Onrubia. El jugador acompaña a Disfrutón, un hombre optimista con gorra de pana, en un día de campo de tres tramos: el asado de cordero abierto sobre las brasas (darle la vuelta cuando está dorado), la comida con los amigos (rellenar vasos de vino y contar chistes) y la pesca al atardecer (tocar el corcho cuando pica). Cada tramo acelera sin límite de tiempo hasta que se pierden sus vidas, y entonces se pasa al siguiente. Se juega en el móvil o con ratón y teclas, guarda el récord y permite compartir la puntuación.">
 <meta name="description" content="Cordero a la brasa, comida con amigos y pesca al atardecer con Disfrutón: un arcade de los 80 para el móvil. Un juego de Óscar R. Onrubia.">
 <meta property="og:title" content="Un día de campo con Disfrutón">
-<meta property="og:description" content="Asado, comida con amigos y pesca. ¿Llegas al anochecer sin perder las vidas?">
+<meta property="og:description" content="Asado, comida con amigos y pesca. ¿Cuántos puntos haces antes de perder las vidas?">
 <meta property="og:image" content="https://oscaronrubia.github.io/juegos/dia-de-campo-con-disfruton/og.png">
 <meta property="og:url" content="https://oscaronrubia.github.io/juegos/dia-de-campo-con-disfruton/">
 <meta property="og:type" content="website">
@@ -74,7 +74,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
       <div class="ov" id="menu">
         <img class="port" id="a-bust" src="data:image/png;base64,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" alt="Retrato pixelado de Disfrutón sonriendo, con gorra de pana, bigote y perilla">
         <h2>UN DÍA DE CAMPO CON DISFRUTÓN</h2>
-        <p>Acompaña a Disfrutón de la mañana a la noche: <b>asado</b>, <b>comida</b> con los amigos y <b>pesca</b> al atardecer. Tienes <b>3 vidas</b> en el asado, <b>3</b> en la comida y <b>10</b> en la pesca. ¡Y cada vez va más rápido!</p>
+        <p>Acompaña a Disfrutón de la mañana a la noche: <b>asado</b>, <b>comida</b> con los amigos y <b>pesca</b> al atardecer. No hay reloj: cada parte va cada vez más rápido hasta que pierdes sus vidas (<b>3</b> en el asado, <b>3</b> en la comida y <b>10</b> en la pesca) y pasas a la siguiente.</p>
         <p class="small">Toca la pantalla donde haga falta. En el ordenador, también con las teclas 1 a 4 y la barra espaciadora.</p>
         <button class="go" id="play" type="button">JUGAR</button>
         <p class="small">Tu récord: <b id="bestM">0</b></p>
@@ -106,7 +106,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
       </div>
     </div>
   </div>
-  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · v1.10 · <a class="by" href="../">Más juegos</a></p>
+  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · v1.11 · <a class="by" href="../">Más juegos</a></p>
   <p class="copy"><span class="c">©</span> 2026 Óscar R. Onrubia. Juego y gráficos bajo licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC 4.0</a>: puedes compartirlo citando al autor, pero no usarlo con fines comerciales ni profesionales.</p>
 </main>
 <img id="a-papa" src="data:image/png;base64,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" alt="" hidden>
@@ -246,14 +246,14 @@ function initPesca(){F=FX.map((fx_,i)=>({x:fx_,s:'idle',t:rnd(.4,1.6)+i*.4,n:0,b
 function upPesca(dt,d){
   for(const f of F){f.t-=dt;f.dip=Math.max(0,f.dip-dt*6);
     if(f.s==='idle'&&f.t<=0){f.s='nibble';f.n=Math.floor(rnd(1,4));f.t=rnd(.35,.6);f.big=Math.random()<.22}
-    else if(f.s==='nibble'&&f.t<=0){if(f.n>0){f.n--;f.dip=1;snd(700,.04,'triangle',.03);f.t=rnd(.3,.55)}else{f.s='bite';f.t=Math.max(.45,1.05-d*.5)*(f.big?.85:1);f.tb=f.t;S.splash()}}
-    else if(f.s==='bite'&&f.t<=0){f.s='idle';f.t=rnd(.6,1.6)*(1-d*.4);stats.lost++;bad('¡SE ESCAPÓ!',f.x,FY-22,true)}
+    else if(f.s==='nibble'&&f.t<=0){if(f.n>0){f.n--;f.dip=1;snd(700,.04,'triangle',.03);f.t=rnd(.3,.55)}else{f.s='bite';f.t=Math.max(.38,1.05-d*.45)*(f.big?.85:1);f.tb=f.t;S.splash()}}
+    else if(f.s==='bite'&&f.t<=0){f.s='idle';f.t=rnd(.6,1.6)*Math.max(.3,1-d*.35);stats.lost++;bad('¡SE ESCAPÓ!',f.x,FY-22,true)}
   }
 }
 function tapPesca(px){let i=px<109?0:px<143?1:2;const f=F[i];
   if(f.s==='bite'){const q=f.t/f.tb;const base=f.big?250:100,bonus=Math.round(q*50);stats.fish++;
     good(base+bonus,f.big?'¡PEDAZO DE PEZ!':q>.6?'¡AL VUELO!':'¡PESCADO!',f.x,FY-22,f.big?'#7dff8a':'#ffd23f');(f.big?S.great:S.good)();
-    flying.push({k:0,sx:f.x,sy:FY,tx:40,ty:168,kind:f.big?'bigfish':'fish'});burst(f.x,FY,10,['#cfefff','#ffffff','#7cc8f0'],40,120,.5);f.s='idle';f.t=rnd(.5,1.4)*(1-.4*Math.min(1,segT/SEG))}
+    flying.push({k:0,sx:f.x,sy:FY,tx:40,ty:168,kind:f.big?'bigfish':'fish'});burst(f.x,FY,10,['#cfefff','#ffffff','#7cc8f0'],40,120,.5);f.s='idle';f.t=rnd(.5,1.4)*Math.max(.3,1-segT/35*.35)}
   else if(f.s==='nibble'){f.s='idle';f.t=rnd(.8,1.5);bad('¡AÚN NO!',f.x,FY-22,false,30);S.splash()}
   else{pop('...',f.x,FY-18,'#fff')}
 }
@@ -282,7 +282,7 @@ function drawPesca(){
 /* ---------- tramo: asado (cordero abierto sobre las brasas) ---------- */
 const LC=[[34,226],[90,226],[146,226]],LS=.64;
 let lambs=[];
-function newLamb(i){const d=Math.min(1,segT/SEG);return{sides:['raw','raw'],down:0,p:0,ct:Math.max(2.2,5-d*2.6)*rnd(.85,1.2),f:0,in:0}}
+function newLamb(i){const d=segT/35;return{sides:['raw','raw'],down:0,p:0,ct:Math.max(1.6,5-d*2.2)*rnd(.85,1.2),f:0,in:0}}
 function initAsado(){lambs=[null,null,null];lambs.next=[.2,1.2,13]}
 function upAsado(dt,d){
   for(let i=0;i<3;i++){let L=lambs[i];
@@ -360,7 +360,7 @@ const FRX=[66,96,124,152],GX=[74,104,132,160],FULL=.5;let laughT=0,hurt=0;
 function initMesa(){M=FRX.map((fx_,i)=>({lv:rnd(.6,1),rate:0,empty:false,dry:0,ph:rnd(0,6),laugh:0,id:i}));jas=[];nextJoke=segT+4;joke=null}
 function upMesa(dt,d){
   for(const m of M){m.laugh=Math.max(0,m.laugh-dt);
-    if(!m.empty){m.lv-=dt*(.08+d*.26)*(.7+.6*Math.abs(Math.sin(m.ph+clock*.3)));if(m.lv<=0){m.lv=0;m.empty=true;m.dry=0;stats.dry++;bad('¡QUE ME SECO!',GX[m.id]+2,166,true)}}
+    if(!m.empty){m.lv-=dt*Math.min(.6,.08+d*.2)*(.7+.6*Math.abs(Math.sin(m.ph+clock*.3)));if(m.lv<=0){m.lv=0;m.empty=true;m.dry=0;stats.dry++;bad('¡QUE ME SECO!',GX[m.id]+2,166,true)}}
     else{m.dry+=dt;if(m.dry>4){m.dry=0;bad('¡QUE ME SECO!',GX[m.id]+2,166,true)}}
   }
   if(!joke&&segT>=nextJoke){joke={t:3.2};snd(880,.06);snd(1100,.06,'square',.04,0,.08)}
@@ -405,7 +405,7 @@ function hud(){
   x.font='6px "Press Start 2P",monospace';x.textBaseline='top';x.textAlign='left';x.fillStyle='#ffd23f';x.fillText('VIDAS',4,3);
   const big=maxLives<=3;for(let i=0;i<maxLives;i++){const on=i<lives,hx=big?4+i*16:4+i*8,hy=big?10:12;heart(hx,hy,big?3:1.5,on?(hurt>0&&i===lives?'#fff':'#ff4a5a'):'#4a1a1a',on)}
   x.fillStyle='#fff4dc';x.textAlign='right';x.fillText(String(score).padStart(6,'0'),176,3);
-  const s=SEGS[Math.min(2,seg)],hr=st==='play'||st==='banner'?s.h0+(s.h1-s.h0)*Math.min(1,segT/SEG):21;const hh=Math.floor(hr),mm=Math.floor((hr-hh)*60/15)*15;
+  const s=SEGS[Math.min(2,seg)],hr=st==='play'||st==='banner'||st==='segend'?s.h0+(s.h1-s.h0)*(1-Math.exp(-segT/45)):21;const hh=Math.floor(hr),mm=Math.floor((hr-hh)*60/15)*15;
   x.fillStyle='#e9c79a';x.fillText(hh+':'+String(mm).padStart(2,'0'),176,13);
   if(mult()>1){x.fillStyle='#7dff8a';x.textAlign='right';x.fillText('x'+mult(),136,13)}
 }
@@ -417,10 +417,10 @@ function startSeg(i){seg=i;segT=0;st='banner';banner=1.8;maxLives=lives=LIVES[SE
 function update(dt){
   clock+=dt;laughT=Math.max(0,laughT-dt);hurt=Math.max(0,hurt-dt);for(let k=jas.length-1;k>=0;k--){const j=jas[k];j.y+=j.vy*dt;j.x+=j.vx*dt;j.life-=dt;if(j.life<=0)jas.splice(k,1)}poseT-=dt;if(poseT<=0)pose='idle';if(curse){curse.t-=dt;if(curse.t<=0)curse=null}shake=Math.max(0,shake-dt);
   if(st==='banner'){banner-=dt;if(banner<=0)st='play'}
-  else if(st==='play'){t+=dt;segT+=dt;const d=Math.min(1,segT/SEG*.8+seg*.12);
+  else if(st==='play'){t+=dt;segT+=dt;const d=segT/35;
     SEGF()[1](dt,d);
-    if(lives<=0){overReason='siesta';st='end';endT=clock+2.2;curse=null;setPose('laugh',9)}
-    else if(segT>=SEG){if(seg<2)startSeg(seg+1);else{overReason='noche';st='night';curse=null;endT=clock+3.2;const b=lives*300;score+=b;pop('BONUS VIDAS +'+b,90,110,'#7dff8a',true);S.end()}}}
+    if(lives<=0){curse=null;setPose('laugh',9);if(seg<2){st='segend';endT=clock+1.8;S.bad()}else{overReason='noche';st='night';endT=clock+3.4;S.end()}}}
+  else if(st==='segend'&&clock>=endT)startSeg(seg+1);
   else if((st==='end'||st==='night')&&clock>=endT)gameOver();
   for(let k=parts.length-1;k>=0;k--){const q=parts[k];q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;if(q.life<=0)parts.splice(k,1)}
   for(let k=fx.length-1;k>=0;k--){const q=fx[k];q.life-=dt;q.y-=12*dt;if(q.life<=0)fx.splice(k,1)}
@@ -438,8 +438,8 @@ function draw(){
   for(const q of fx){x.globalAlpha=Math.min(1,q.life/q.max*2.5);txt(q.s,q.x,q.y,q.c,q.big?13:11)}x.globalAlpha=1;
   if(st==='banner'){const s=SEGS[seg];R('rgba(29,13,7,.78)',0,112,W,62);R('#ffd23f',0,112,W,2);R('#ffd23f',0,172,W,2);
     txt((seg+1)+'. '+s.name,90,132,'#ffd23f',16);txt(s.tip,90,154,'#fff4dc',11)}
-  if(st==='night'){txt('¡QUÉ DÍA TAN BUENO!',90,60,'#ffd23f',15)}
-  if(st==='end'&&overReason==='siesta'){R('rgba(29,13,7,.6)',0,120,W,40);txt('¡A DORMIR YA, COÑO!',90,140,'#ffd23f',14)}
+  if(st==='night'){txt('¡A DORMIR YA, COÑO!',90,60,'#ffd23f',15)}
+  if(st==='segend'){R('rgba(29,13,7,.75)',0,112,W,62);R('#ff5a3c',0,112,W,2);R('#ff5a3c',0,172,W,2);txt('¡SIN VIDAS!',90,132,'#ff7a5a',16);txt('Ahora: '+SEGS[seg+1].name,90,154,'#fff4dc',11)}
   if(st!=='menu')hud();
   x.restore();
 }
@@ -447,13 +447,13 @@ function drawMenuBg(){x.drawImage(BG.asado,0,0)}
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(st!=='over'&&st!=='pause')update(dt);draw();requestAnimationFrame(loop)}
 
-const RANKS=[[0,'Domingo tranquilo'],[8000,'Buen día de campo'],[20000,'Maestro de la brasa'],[40000,'El alma de la fiesta'],[65000,'Disfrutón de verdad']];
+const RANKS=[[0,'Domingo tranquilo'],[10000,'Buen día de campo'],[30000,'Maestro de la brasa'],[60000,'El alma de la fiesta'],[100000,'Disfrutón de verdad']];
 let shareText='';
 function gameOver(){
   st='over';const rec=score>best;if(rec){best=score;store.set('diaCampoPapa.best',best)}
   const rank=RANKS.filter(r=>score>=r[0]).pop()[1];
-  $('ot').textContent=overReason==='noche'?'¡QUÉ DÍA TAN BUENO!':'¡A DORMIR YA, COÑO!';
-  $('od').textContent=overReason==='noche'?'De vuelta a la mesa al anochecer, todos juntos.':'¿Quién ha perdido? ¿Quién paga hoy los vinitos?';
+  $('ot').textContent='¡A DORMIR YA, COÑO!';
+  $('od').textContent='¿Quién ha perdido? ¿Quién paga hoy los vinitos?';
   $('fs').textContent=score;$('rk').textContent=rank;
   $('stats').textContent='Corderos: '+stats.lambs+' · Vueltas al punto: '+stats.perfect+'/'+stats.served+' · Vinos: '+stats.poured+' · Risas: '+stats.jokes+' · Peces: '+stats.fish;
   $('nr').textContent=rec&&score>0?'¡NUEVO RÉCORD!':'Tu récord: '+best;
@@ -487,7 +487,7 @@ document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(st==='play'||st==='banner')){$('pause').dataset.prev=st;st='pause';$('pause').classList.remove('hide')}});
 setMute();$('bestM').textContent=best;$('bestF').textContent=best;
 Promise.all([loadImg('papa',$('a-papa').src),loadImg('friends',$('a-friends').src),document.fonts?document.fonts.load('bold 12px "Pixelify Sans"').catch(()=>{}):0,document.fonts?document.fonts.load('6px "Press Start 2P"').catch(()=>{}):0]).then(()=>{buildBG();requestAnimationFrame(loop)});
-window.__game={get st(){return st},set st(v){st=v},tap,get seg(){return seg},skip(n){segT=SEG*n},state:()=>({st,seg,segT,score,lives,stats}),peek:()=>({lambs,M,F,joke}),setClockSeg(i){startSeg(i)}};
+window.__game={get st(){return st},set st(v){st=v},tap,get seg(){return seg},skip(n){segT=50*n},state:()=>({st,seg,segT,score,lives,stats}),peek:()=>({lambs,M,F,joke}),setClockSeg(i){startSeg(i)}};
 }
 
 </script>
