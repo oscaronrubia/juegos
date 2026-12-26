@@ -113,7 +113,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
       </div>
     </div>
   </div>
-  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · v1.6 · <a class="by" href="../">Más juegos</a></p>
+  <p class="foot">Un juego de <a class="by" href="https://www.linkedin.com/in/oscaronrubia/" target="_blank" rel="noopener">Óscar R. Onrubia</a> · Récord en este dispositivo: <b id="bestF">0</b> · v1.7 · <a class="by" href="../">Más juegos</a></p>
 </main>
 <script>
 {
@@ -405,6 +405,7 @@ function gameOver(){
 }
 
 function start(){
+  try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'churrero-turbo/partida',title:'Partida jugada',event:true})}catch(e){}
   audio();reset();st='play';lastHud='';hud();
   for(const id of['menu','over','pause'])$(id).classList.add('hide');
   snd(523,.08);snd(784,.12,'square',.05,0,.08);
@@ -448,5 +449,6 @@ reset();
 requestAnimationFrame(loop);
 }
 </script>
+<script data-goatcounter="https://churreroturbo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
